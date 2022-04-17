@@ -1,0 +1,13 @@
+abstract class AppConstants{
+  static const String appTitle = 'QAF';
+  static const String baseUrl = 'https://erp.qaf.qa/api/method/akwad.api';
+  static const int dioTimeout = 120000;
+
+  ///Images
+  static const String imagesPrefix = 'assets/images';
+  static const String logo = '$imagesPrefix/logo.png';
+
+  ///Styles
+  static const String stylesPrefix = 'assets/styles';
+  static const String lightCurvedStyle = '$stylesPrefix/light_curved_style.svg';
+}

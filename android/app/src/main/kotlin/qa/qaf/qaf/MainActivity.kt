@@ -1,0 +1,6 @@
+package qa.qaf.qaf
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity: FlutterActivity() {
+}

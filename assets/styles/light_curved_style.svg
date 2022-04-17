@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="375" height="812" viewBox="0 0 375 812">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_2729" data-name="Rectangle 2729" width="375" height="812" fill="#fff"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="0.489" y1="0.084" x2="0.477" y2="0.689" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fbf9fa"/>
+      <stop offset="1" stop-color="#fdfcfd"/>
+    </linearGradient>
+  </defs>
+  <g id="Mask_Group_2" data-name="Mask Group 2" clip-path="url(#clip-path)">
+    <path id="Path_6563" data-name="Path 6563" d="M-832,3219.642s49.58-21.17,105.979-26.6,103.2,31.648,161.362,42.248,124.908-7.709,124.908-7.709v82.228H-832Z" transform="translate(-448.376 3331.808) rotate(180)" fill="#d9c0cd" opacity="0.1"/>
+    <path id="Path_6562" data-name="Path 6562" d="M-832,3222.247s54.34-23.2,116.153-29.152,113.106,34.687,176.852,46.3,136.9-8.449,136.9-8.449v90.121H-832Z" transform="translate(-567.775 3287.827) rotate(-178)" fill="#ad6f90" opacity="0.05"/>
+    <path id="Path_7233" data-name="Path 7233" d="M-832,3222.247s54.34-23.2,116.153-29.152,113.106,34.687,176.852,46.3,136.9-8.449,136.9-8.449v90.121H-832Z" transform="translate(-572.397 3273.827) rotate(-178)" fill="#ad6f90" opacity="0.15"/>
+    <path id="Path_7232" data-name="Path 7232" d="M-832,3226.066s61.317-26.182,131.067-32.9,127.628,39.14,199.559,52.248,154.476-9.534,154.476-9.534v101.692H-832Z" transform="translate(-709.215 3229.515) rotate(-175)" fill="url(#linear-gradient)"/>
+  </g>
+</svg>
