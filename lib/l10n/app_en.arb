@@ -2,5 +2,9 @@
     "email": "Email",
     "password" : "Password",
     "forgotPassword" : "Forgot Password?",
-    "login" : "Login"
+    "login" : "Login",
+    "selectEvent" : "Select Event",
+    "currency" : "Currency",
+    "country" : "Country",
+    "save" : "Save"
 }

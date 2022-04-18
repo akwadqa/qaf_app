@@ -7,10 +7,15 @@ abstract class AppTheme{
       appBarTheme: _appBarTheme,
     inputDecorationTheme: _inputDecorationTheme(context),
     textButtonTheme: _textButtonThemeData,
-    elevatedButtonTheme: _elevatedButtonThemeData(context)
+    elevatedButtonTheme: _elevatedButtonThemeData(context),
+    bottomSheetTheme: _bottomSheetThemeData
   );
 
   static AppBarTheme get _appBarTheme => const AppBarTheme(elevation: 0.0);
+
+  static BottomSheetThemeData get _bottomSheetThemeData => const BottomSheetThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(40.0), topRight: Radius.circular(40.0)))
+  );
 
   static ElevatedButtonThemeData _elevatedButtonThemeData(BuildContext context) => ElevatedButtonThemeData(
       style: ButtonStyle(

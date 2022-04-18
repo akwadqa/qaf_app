@@ -6,6 +6,7 @@ abstract class AppConstants{
   ///Images
   static const String imagesPrefix = 'assets/images';
   static const String logo = '$imagesPrefix/logo.png';
+  static const String buildings = '$imagesPrefix/buildings.svg';
 
   ///Styles
   static const String stylesPrefix = 'assets/styles';
