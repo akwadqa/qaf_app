@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/global/app_constants.dart';
+import 'package:qaf/presentation/bloc/auth/app_data_cubit.dart';
 
 class DioHelper {
   Dio get dio{
@@ -24,6 +25,16 @@ class DioHelper {
 }
 
 class AppInterceptors extends Interceptor {
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    final String? token = getIt<AppDataCubit>().state.token;
+    if(token != null){
+      options.headers['Authorization'] = token;
+    }
+    super.onRequest(options, handler);
+  }
+
   @override
   void onError(DioError err, ErrorInterceptorHandler handler) {
     if(err.response?.statusCode == 500){

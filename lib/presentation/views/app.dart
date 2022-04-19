@@ -6,6 +6,7 @@ import 'package:qaf/presentation/theme/app_theme.dart';
 
 class App extends StatelessWidget {
   App({Key? key}) : super(key: key);
+
   final _appRouter = AppRouter();
 
   @override

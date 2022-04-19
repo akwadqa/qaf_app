@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:qaf/presentation/bloc/login_cubit.dart';
+import 'package:qaf/presentation/bloc/login/login_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:qaf/presentation/router/app_router.gr.dart';
 
@@ -55,8 +55,15 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                       child: TextButton(onPressed: (){}, child: Text(AppLocalizations.of(context)!.forgotPassword))),
                   const SizedBox(height: 20.0),
                   BlocConsumer<LoginCubit, LoginState>(
-                    listenWhen: (previousState, currentState) => currentState is LoginLoadSuccess,
-                    listener: (context, state) => context.pushRoute(InitialDataScreen()),
+                    listenWhen: (previousState, currentState) => currentState is LoginLoadSuccess || currentState is LoginAndSelectEventLoadSuccess,
+                    listener: (context, state) {
+                      if(state is LoginAndSelectEventLoadSuccess){
+                        context.replaceRoute(const HomeScreen());
+                      }
+                      else{
+                        context.replaceRoute(const SelectEventScreen());
+                      }
+                    },
                     builder: (context, state) {
                       if(state is LoginLoadInProgress){
                         return const CircularProgressIndicator();

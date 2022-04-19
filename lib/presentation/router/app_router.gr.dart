@@ -10,48 +10,62 @@
 //
 // ignore_for_file: type=lint
 
-import 'package:auto_route/auto_route.dart' as _i3;
-import 'package:flutter/material.dart' as _i4;
+import 'package:auto_route/auto_route.dart' as _i4;
+import 'package:flutter/material.dart' as _i5;
 
-import '../views/auth/login_screen.dart' as _i1;
-import '../views/home/initial_data_screen.dart' as _i2;
+import '../views/home/home_screen.dart' as _i3;
+import '../views/events/select_event_screen.dart' as _i2;
+import '../views/login/login_screen.dart' as _i1;
 
-class AppRouter extends _i3.RootStackRouter {
-  AppRouter([_i4.GlobalKey<_i4.NavigatorState>? navigatorKey])
+class AppRouter extends _i4.RootStackRouter {
+  AppRouter([_i5.GlobalKey<_i5.NavigatorState>? navigatorKey])
       : super(navigatorKey);
 
   @override
-  final Map<String, _i3.PageFactory> pagesMap = {
+  final Map<String, _i4.PageFactory> pagesMap = {
     LoginScreen.name: (routeData) {
-      return _i3.MaterialPageX<dynamic>(
+      return _i4.MaterialPageX<dynamic>(
           routeData: routeData, child: const _i1.LoginScreen());
     },
-    InitialDataScreen.name: (routeData) {
-      return _i3.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i2.InitialDataScreen());
+    SelectEventScreen.name: (routeData) {
+      return _i4.MaterialPageX<dynamic>(
+          routeData: routeData, child: const _i2.SelectEventScreen());
+    },
+    HomeScreen.name: (routeData) {
+      return _i4.MaterialPageX<dynamic>(
+          routeData: routeData, child: const _i3.HomeScreen());
     }
   };
 
   @override
-  List<_i3.RouteConfig> get routes => [
-        _i3.RouteConfig(LoginScreen.name, path: '/'),
-        _i3.RouteConfig(InitialDataScreen.name, path: '/initial-data-screen')
+  List<_i4.RouteConfig> get routes => [
+        _i4.RouteConfig(LoginScreen.name, path: '/'),
+        _i4.RouteConfig(SelectEventScreen.name, path: '/select-event-screen'),
+        _i4.RouteConfig(HomeScreen.name, path: '/home-screen')
       ];
 }
 
 /// generated route for
 /// [_i1.LoginScreen]
-class LoginScreen extends _i3.PageRouteInfo<void> {
+class LoginScreen extends _i4.PageRouteInfo<void> {
   const LoginScreen() : super(LoginScreen.name, path: '/');
 
   static const String name = 'LoginScreen';
 }
 
 /// generated route for
-/// [_i2.InitialDataScreen]
-class InitialDataScreen extends _i3.PageRouteInfo<void> {
-  const InitialDataScreen()
-      : super(InitialDataScreen.name, path: '/initial-data-screen');
+/// [_i2.SelectEventScreen]
+class SelectEventScreen extends _i4.PageRouteInfo<void> {
+  const SelectEventScreen()
+      : super(SelectEventScreen.name, path: '/select-event-screen');
 
-  static const String name = 'InitialDataScreen';
+  static const String name = 'SelectEventScreen';
+}
+
+/// generated route for
+/// [_i3.HomeScreen]
+class HomeScreen extends _i4.PageRouteInfo<void> {
+  const HomeScreen() : super(HomeScreen.name, path: '/home-screen');
+
+  static const String name = 'HomeScreen';
 }

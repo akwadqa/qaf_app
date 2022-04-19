@@ -13,10 +13,12 @@ class LoginLoadInProgress extends LoginState {
   List<Object> get props => [];
 }
 class LoginLoadSuccess extends LoginState {
-  final Auth auth;
-  const LoginLoadSuccess(this.auth);
   @override
-  List<Object> get props => [auth];
+  List<Object> get props => [];
+}
+class LoginAndSelectEventLoadSuccess extends LoginState {
+  @override
+  List<Object> get props => [];
 }
 class LoginLoadFailure extends LoginState {
   final String error;
