@@ -2,12 +2,12 @@ import 'package:qaf/domain/entities/event.dart';
 
 class EventModel extends Event {
   const EventModel({
-    required String eventId,
-    required String subject,
-    required String status,
-    required String country,
-    required String currency,
-    required double currencyExchange,
+    required final String eventId,
+    required final String subject,
+    required final String status,
+    required final String country,
+    required final String currency,
+    required final double currencyExchange,
   }) : super(
     eventId: eventId,
     subject: subject,

@@ -6,5 +6,12 @@
     "selectEvent" : "تحديد حدث",
     "currency" : "العملة",
     "country" : "البلد",
-    "save" : "حفظ"
+    "save" : "حفظ",
+    "expense" : "Expense",
+    "account" : "Account",
+    "expenses" : "Expenses",
+    "event" : "Event",
+    "noElements" : "No Elements",
+    "noExpenses" : "You don't have any expenses",
+    "category" : "Category"
 }

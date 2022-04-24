@@ -64,6 +64,10 @@ class SelectEventScreen extends StatelessWidget implements AutoRouteWrapper {
                                                     .read<EventsCubit>()
                                                     .getEvents));
                                       }
+                                      if (state is EventsLoadEmpty) {
+                                        return const SliverToBoxAdapter(
+                                            child: NoElementsWidget());
+                                      }
                                       return SliverList(
                                         delegate: SliverChildBuilderDelegate(
                                             (context, index) => Column(

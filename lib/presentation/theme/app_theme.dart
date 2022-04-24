@@ -1,17 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 
 abstract class AppTheme{
   static ThemeData lightTheme(BuildContext context) => ThemeData(
       primarySwatch: createMaterialColor(AppColors.primary),
-      appBarTheme: _appBarTheme,
+      appBarTheme: _appBarTheme(context),
     inputDecorationTheme: _inputDecorationTheme(context),
     textButtonTheme: _textButtonThemeData,
     elevatedButtonTheme: _elevatedButtonThemeData(context),
-    bottomSheetTheme: _bottomSheetThemeData
+    bottomSheetTheme: _bottomSheetThemeData,
+    floatingActionButtonTheme: _floatingActionButtonTheme,
+    fontFamily: AppConstants.sFProText,
   );
 
-  static AppBarTheme get _appBarTheme => const AppBarTheme(elevation: 0.0);
+  static AppBarTheme _appBarTheme(BuildContext context) => AppBarTheme(
+      elevation: 0.0,
+      backgroundColor: Colors.white10,
+      foregroundColor: AppColors.primary,
+      titleTextStyle: Theme.of(context).textTheme.headline6!.copyWith(fontWeight: FontWeight.bold, color: AppColors.primary)
+  );
+
+  static const FloatingActionButtonThemeData _floatingActionButtonTheme = FloatingActionButtonThemeData(
+      backgroundColor: AppColors.secondary
+  );
 
   static BottomSheetThemeData get _bottomSheetThemeData => const BottomSheetThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(40.0), topRight: Radius.circular(40.0)))

@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/global/app_constants.dart';
-import 'package:qaf/presentation/bloc/auth/app_data_cubit.dart';
+import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 
 class DioHelper {
   Dio get dio{

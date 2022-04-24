@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:qaf/domain/entities/employee.dart';
 import 'package:qaf/domain/repositories/employees_repository.dart';
-import 'package:qaf/presentation/bloc/auth/app_data_cubit.dart';
+import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 import 'package:queen_validators/queen_validators.dart';
 
 part 'login_state.dart';

@@ -2,9 +2,9 @@ import 'package:qaf/domain/entities/general_response.dart';
 
 class GeneralResponseModel<T> extends GeneralResponse<T>{
   const GeneralResponseModel({
-    required int statusCode,
-    required String message,
-    required T data,
+    required final int statusCode,
+    required final String message,
+    required final T data,
   }) : super(
     statusCode: statusCode,
     message: message,

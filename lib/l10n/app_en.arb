@@ -6,5 +6,12 @@
     "selectEvent" : "Select Event",
     "currency" : "Currency",
     "country" : "Country",
-    "save" : "Save"
+    "save" : "Save",
+    "expense" : "Expense",
+    "account" : "Account",
+    "expenses" : "Expenses",
+    "event" : "Event",
+    "noElements" : "No Elements",
+    "noExpenses" : "You don't have any expenses",
+    "category" : "Category"
 }

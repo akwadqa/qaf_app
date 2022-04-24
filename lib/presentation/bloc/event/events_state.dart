@@ -16,6 +16,10 @@ class EventsLoadSuccess extends EventsState {
   final List<Event> events;
   const EventsLoadSuccess(this.events);
   @override
+  List<Object> get props => [events];
+}
+class EventsLoadEmpty extends EventsState {
+  @override
   List<Object> get props => [];
 }
 class EventsLoadFailure extends EventsState {

@@ -3,8 +3,8 @@ import 'package:qaf/domain/entities/key_details.dart';
 class KeyDetailsModel extends KeyDetails {
 
   const KeyDetailsModel({
-    required String apiSecret,
-    required String apiKey,
+    required final String apiSecret,
+    required final String apiKey,
   }) : super(
     apiSecret: apiSecret,
     apiKey: apiKey

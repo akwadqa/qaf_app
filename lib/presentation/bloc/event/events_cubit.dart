@@ -14,11 +14,20 @@ class EventsCubit extends Cubit<EventsState> {
   final EventsRepository _eventsRepository;
 
   Future<void> getEvents() async{
-    _eventsRepository.getEvents();
     emit(EventsLoadInProgress());
     try {
       final GeneralResponse<List<Event>> response = await _eventsRepository.getEvents();
-      emit(EventsLoadSuccess(response.data));
+      if(response.statusCode == 200){
+        if(response.data.isEmpty){
+          emit(EventsLoadEmpty());
+        }
+        else{
+          emit(EventsLoadSuccess(response.data));
+        }
+      }
+      else{
+        emit(EventsLoadFailure(response.message));
+      }
     } catch (error) {
       emit(EventsLoadFailure(error.toString()));
     }

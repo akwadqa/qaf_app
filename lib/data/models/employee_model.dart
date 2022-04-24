@@ -4,13 +4,13 @@ import 'package:qaf/domain/entities/key_details.dart';
 
 class EmployeeModel extends Employee{
   const EmployeeModel({
-    required String message,
-    required String homePage,
-    required String fullName,
-    required String userName,
-    required String employeeId,
-    required String employeeName,
-    required KeyDetails keyDetails
+    required final String message,
+    required final String homePage,
+    required final String fullName,
+    required final String userName,
+    required final String employeeId,
+    required final String employeeName,
+    required final KeyDetails keyDetails
   }) : super(
       message: message,
       homePage: homePage,

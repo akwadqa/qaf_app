@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 
 class AppData extends Equatable{
-  String? token;
-  String? event;
-  String? currency;
+  final String? token;
+  final String? event;
+  final String? currency;
 
-  AppData({this.token, this.event, this.currency});
+  const AppData({this.token, this.event, this.currency});
 
   AppData copyWith({
     String? token,
