@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="375" height="812" viewBox="0 0 375 812">
+  <defs>
+    <clipPath id="clip-My_Account_1">
+      <rect width="375" height="812"/>
+    </clipPath>
+  </defs>
+  <g id="My_Account_1" data-name="My Account – 1" clip-path="url(#clip-My_Account_1)">
+    <g id="Group_3569" data-name="Group 3569">
+      <path id="Path_7198" data-name="Path 7198" d="M-832,3223.373s56.4-24.081,120.55-30.255,117.387,36,183.547,48.056,142.081-8.769,142.081-8.769v93.532H-832Z" transform="translate(-436.582 3304.178) rotate(180)" fill="#b6809d" opacity="0.22"/>
+      <path id="Path_6563" data-name="Path 6563" d="M-832,3223.373s56.4-24.081,120.55-30.255,117.387,36,183.547,48.056,142.081-8.769,142.081-8.769v93.532H-832Z" transform="translate(-422.582 3292.895) rotate(180)" fill="#d9c0cd"/>
+      <path id="Path_6562" data-name="Path 6562" d="M-832,3221.406s52.8-22.546,112.867-28.327,109.906,33.7,171.849,44.993,133.026-8.21,133.026-8.21v87.571H-832Z" transform="translate(-532.511 3257.155) rotate(-178)" fill="#7e184e"/>
+    </g>
+  </g>
+</svg>

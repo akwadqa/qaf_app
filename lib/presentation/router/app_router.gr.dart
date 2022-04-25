@@ -50,7 +50,7 @@ class AppRouter extends _i6.RootStackRouter {
   @override
   List<_i6.RouteConfig> get routes => [
         _i6.RouteConfig(LoginScreen.name, path: '/'),
-        _i6.RouteConfig(SelectEventScreen.name, path: '/select-event-screen'),
+        _i6.RouteConfig(SelectEventScreen.name, path: '/select-events-screen'),
         _i6.RouteConfig(HomeScreen.name, path: '/home-screen', children: [
           _i6.RouteConfig(ExpensesScreen.name,
               path: 'expenses-screen', parent: HomeScreen.name),
@@ -72,7 +72,7 @@ class LoginScreen extends _i6.PageRouteInfo<void> {
 /// [_i2.SelectEventScreen]
 class SelectEventScreen extends _i6.PageRouteInfo<void> {
   const SelectEventScreen()
-      : super(SelectEventScreen.name, path: '/select-event-screen');
+      : super(SelectEventScreen.name, path: '/select-events-screen');
 
   static const String name = 'SelectEventScreen';
 }

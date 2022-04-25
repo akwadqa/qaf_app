@@ -50,7 +50,7 @@ class ExpenseModel extends Expense {
     final map = <String, dynamic>{};
     map['name'] = name;
     map['employee'] = employee;
-    map['event'] = event;
+    map['events'] = event;
     map['expense_date'] = expenseDate;
     map['currency'] = currency;
     map['currency_exchange'] = currencyExchange;

@@ -16,4 +16,11 @@ class KeyDetailsModel extends KeyDetails {
         apiKey: json['api_key']
     );
   }
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['api_secret'] = apiSecret;
+    map['api_key'] = apiKey;
+    return map;
+  }
 }

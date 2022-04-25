@@ -18,7 +18,7 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          SvgPicture.asset(AppConstants.lightCurvedStyle),
+          SvgPicture.asset(AppConstants.lightCurvedStyle, fit: BoxFit.fill),
           Padding(
             padding: const EdgeInsets.all(25.0),
             child: Form(

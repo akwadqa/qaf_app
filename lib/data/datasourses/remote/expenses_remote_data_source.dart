@@ -16,7 +16,7 @@ class ExpensesRemoteDataSourceImpl implements ExpensesRemoteDataSource{
   @override
   Future<Response> getExpenses(String event, [String? category]) async =>
       await _dioHelper.dio.get(EndPoints.getExpenses, queryParameters: {
-        'event' : event,
+        'events' : event,
         if(category != null) 'category' : category
       });
 

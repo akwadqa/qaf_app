@@ -28,7 +28,7 @@ class AppInterceptors extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final String? token = getIt<AppDataCubit>().state.token;
+    final String? token = getIt<AppDataCubit>().state.employee?.token;
     if(token != null){
       options.headers['Authorization'] = token;
     }

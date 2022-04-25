@@ -17,10 +17,10 @@ class LoginCubit extends Cubit<LoginState> {
   Future<void> _initial() async {
     await _appDataCubit.initial();
     FlutterNativeSplash.remove();
-    if(_appDataCubit.state.token != null && _appDataCubit.state.event != null){
+    if(_appDataCubit.state.employee != null && _appDataCubit.state.event != null){
       emit(LoginAndSelectEventLoadSuccess());
     }
-    else if(_appDataCubit.state.token != null){
+    else if(_appDataCubit.state.employee != null){
       emit(LoginLoadSuccess());
     }
   }
@@ -47,8 +47,8 @@ class LoginCubit extends Cubit<LoginState> {
       _formKey.currentState!.save();
       emit(LoginLoadInProgress());
       try {
-        final Employee auth = await _employeesRepository.login(_username!, _password!);
-        await _appDataCubit.setToken(auth.token);
+        final Employee employee = await _employeesRepository.login(_username!, _password!);
+        await _appDataCubit.setEmployee(employee);
         emit(LoginLoadSuccess());
       } catch (error) {
         emit(LoginLoadFailure(error.toString()));

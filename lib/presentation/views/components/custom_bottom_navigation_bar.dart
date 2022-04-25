@@ -64,10 +64,10 @@ class BnbIcon extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Icon(icon, size: 25.0),
-        Text(label, style: TextStyle(fontFamily: AppConstants.fFShamelFamily, fontSize: 10.0, color: isSelected ? AppColors.primary : AppColors.gray)),
+        Text(label, style: TextStyle(fontFamily: AppConstants.fFShamelFamily, fontSize: 10.0, color: isSelected ? AppColors.primary : AppColors.mediumLightGray)),
         if(isSelected) const Icon(Icons.circle, size: 8.0)
       ],
-    ), iconSize: 50.0, color: isSelected ? AppColors.primary : AppColors.gray);
+    ), iconSize: 50.0, color: isSelected ? AppColors.primary : AppColors.mediumLightGray);
   }
 }
 

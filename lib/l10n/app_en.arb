@@ -13,5 +13,11 @@
     "event" : "Event",
     "noElements" : "No Elements",
     "noExpenses" : "You don't have any expenses",
-    "category" : "Category"
+    "category" : "Category",
+    "myAccount" : "My Account",
+    "totalAdvance" : "Total Advance",
+    "remainingAdvance" : "Remaining Advance",
+    "settings" : "Settings",
+    "logout" : "Logout",
+    "selectACurrency" : "Select a currency"
 }

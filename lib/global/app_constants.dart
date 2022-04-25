@@ -13,10 +13,11 @@ abstract class AppConstants{
   ///Styles
   static const String stylesPrefix = 'assets/styles';
   static const String lightCurvedStyle = '$stylesPrefix/light_curved_style.svg';
+  static const String pinkCurvedStyle = '$stylesPrefix/pink_curved_style.svg';
 
 
   ///Keys
-  static const String tokenKey = 'token_key';
+  static const String employeeKey = 'employee_key';
   static const String eventKey = 'event_key';
   static const String currencyKey = 'currency_key';
 

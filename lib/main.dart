@@ -4,8 +4,9 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 import 'package:qaf/presentation/bloc/app_observer.dart';
-import 'package:qaf/presentation/bloc/event/events_cubit.dart';
-import 'package:qaf/presentation/bloc/expense/categories/categories_cubit.dart';
+import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
+import 'package:qaf/presentation/bloc/events/events_cubit.dart';
+import 'package:qaf/presentation/bloc/expenses/categories/categories_cubit.dart';
 import 'package:qaf/presentation/views/app.dart';
 
 void main() {
@@ -16,7 +17,8 @@ void main() {
       () => runApp(MultiBlocProvider(providers: [
             BlocProvider(create: (_) => getIt<AppDataCubit>()),
             BlocProvider(create: (_) => getIt<EventsCubit>()),
-            BlocProvider(create: (_) => getIt<CategoriesCubit>())
+            BlocProvider(create: (_) => getIt<CategoriesCubit>()),
+            BlocProvider(create: (_) => getIt<CurrenciesCubit>()),
           ], child: App())),
       blocObserver: AppObserver());
 }

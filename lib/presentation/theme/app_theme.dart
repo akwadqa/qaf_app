@@ -12,6 +12,7 @@ abstract class AppTheme{
     bottomSheetTheme: _bottomSheetThemeData,
     floatingActionButtonTheme: _floatingActionButtonTheme,
     fontFamily: AppConstants.sFProText,
+    listTileTheme: _listTileTheme
   );
 
   static AppBarTheme _appBarTheme(BuildContext context) => AppBarTheme(
@@ -23,6 +24,10 @@ abstract class AppTheme{
 
   static const FloatingActionButtonThemeData _floatingActionButtonTheme = FloatingActionButtonThemeData(
       backgroundColor: AppColors.secondary
+  );
+
+  static const ListTileThemeData _listTileTheme = ListTileThemeData(
+      iconColor: AppColors.primary
   );
 
   static BottomSheetThemeData get _bottomSheetThemeData => const BottomSheetThemeData(
