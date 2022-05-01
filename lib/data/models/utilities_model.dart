@@ -5,10 +5,12 @@ class UtilitiesModel extends Utilities{
     required final double totalAdvance,
     required final double totalExpense,
     required final double availableBalance,
+    required final String baseCurrency,
   }) : super(
     totalAdvance: totalAdvance,
     totalExpense: totalExpense,
     availableBalance: availableBalance,
+    baseCurrency: baseCurrency,
   );
 
   factory UtilitiesModel.fromJson(dynamic json) {
@@ -16,6 +18,7 @@ class UtilitiesModel extends Utilities{
       totalAdvance: json['total_advance'],
       totalExpense: json['total_expense'],
       availableBalance: json['available_balance'],
+      baseCurrency: json['base_currency'],
     );
   }
 
@@ -24,6 +27,7 @@ class UtilitiesModel extends Utilities{
     map['total_advance'] = totalAdvance;
     map['total_expense'] = totalExpense;
     map['available_balance'] = availableBalance;
+    map['base_currency'] = baseCurrency;
     return map;
   }
 }

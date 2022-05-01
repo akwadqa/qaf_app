@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qaf/domain/entities/expense.dart';
-import 'package:qaf/global/app_constants.dart';
+import 'package:qaf/presentation/theme/app_colors.dart';
 
 class ExpensesItem extends StatelessWidget {
   const ExpensesItem({Key? key, required this.expenseItem}) : super(key: key);
@@ -10,34 +10,30 @@ class ExpensesItem extends StatelessWidget {
     return Card(
       child: Row(
         children: [
-          Expanded(child: Image.asset(AppConstants.receipt)),
+          Expanded(child: Image.network(expenseItem.imageUrl)),
           Expanded(flex: 3, child: DefaultTextStyle.merge(
             style: const TextStyle(color: Colors.black, fontSize: 15.0, fontWeight: FontWeight.w600),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15.0),
               child: Column(
                 children: [
-                  ListView.separated(
-                    itemBuilder: (BuildContext context, int index){
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(expenseItem.employeeExpenses[index].employeeExpenseType),
-                          Text('${expenseItem.currency} ${expenseItem.employeeExpenses[index].amount}', style: const TextStyle(fontSize: 12.0))
-                        ],
-                      );
-                    },
-                    separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 10.0),
-                    itemCount: expenseItem.employeeExpenses.length,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(expenseItem.name),
+                      Text('${expenseItem.currency.currencyId} ${expenseItem.total}', style: const TextStyle(fontSize: 12.0))
+                    ],
                   ),
+                  const SizedBox(height: 5.0),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                      child: Text(expenseItem.description, style: Theme.of(context).textTheme.subtitle2!.copyWith(color: AppColors.darkGray))),
                   const Divider(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(expenseItem.expenseDate, style: const TextStyle(fontSize: 12.0)),
-                      Text('${expenseItem.currency} ${expenseItem.total}', style: const TextStyle(fontSize: 14.0))
+                      Text('${expenseItem.baseCurrency} ${expenseItem.baseTotal}', style: const TextStyle(fontSize: 14.0))
                     ],
                   )
                 ],

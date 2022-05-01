@@ -4,7 +4,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/app_data.dart';
-import 'package:qaf/domain/entities/currency.dart';
 import 'package:qaf/domain/entities/event.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
@@ -42,13 +41,13 @@ class MyAccountScreen extends StatelessWidget {
                   color: Colors.white,
                   padding: const EdgeInsets.all(20.0),
                   child: BlocBuilder<UtilitiesCubit, UtilitiesState>(
-                    builder: (context, utilitiesState) {
-                      if (utilitiesState is UtilitiesLoadInProgress) {
+                    builder: (context, state) {
+                      if (state is UtilitiesLoadInProgress) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      if (utilitiesState is UtilitiesLoadFailure) {
+                      if (state is UtilitiesLoadFailure) {
                         return ErrorViewer(
-                            errorText: utilitiesState.error,
+                            errorText: state.error,
                             onRetryClicked:
                                 context.read<UtilitiesCubit>().getUtilities);
                       }
@@ -58,25 +57,17 @@ class MyAccountScreen extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                BlocBuilder<AppDataCubit, AppData>(
-                                  builder: (context, state) {
-                                    return AmountWidget(
-                                        text: AppLocalizations.of(context)!
-                                            .totalAdvance,
-                                        value:
-                                            '${state.currency} ${(utilitiesState as UtilitiesLoadSuccess).utilities.totalAdvance}');
-                                  },
-                                ),
+                                AmountWidget(
+                                    text: AppLocalizations.of(context)!
+                                        .totalAdvance,
+                                    value:
+                                    '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${state.utilities.totalAdvance}'),
                                 const VerticalDivider(),
-                                BlocBuilder<AppDataCubit, AppData>(
-                                  builder: (context, state) {
-                                    return AmountWidget(
-                                        text: AppLocalizations.of(context)!
-                                            .expenses,
-                                        value:
-                                            '${state.currency} ${(utilitiesState as UtilitiesLoadSuccess).utilities.totalExpense}');
-                                  },
-                                ),
+                                AmountWidget(
+                                    text: AppLocalizations.of(context)!
+                                        .expenses,
+                                    value:
+                                    '${state.utilities.baseCurrency} ${state.utilities.totalExpense}'),
                               ],
                             ),
                           ),
@@ -90,16 +81,12 @@ class MyAccountScreen extends StatelessWidget {
                             padding: const EdgeInsets.all(8.0),
                             child: Column(
                               children: [
-                                BlocBuilder<AppDataCubit, AppData>(
-                                  builder: (context, state) {
-                                    return Text(
-                                        '${(utilitiesState as UtilitiesLoadSuccess).utilities.availableBalance} ${state.currency}',
-                                        style: const TextStyle(
-                                            fontSize: 20.0,
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.w600));
-                                  },
-                                ),
+                                Text(
+                                    '${state.utilities.availableBalance} ${state.utilities.baseCurrency}',
+                                    style: const TextStyle(
+                                        fontSize: 20.0,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.w600)),
                                 Text(
                                     AppLocalizations.of(context)!
                                         .remainingAdvance,
@@ -159,7 +146,7 @@ class MyAccountScreen extends StatelessWidget {
                                 leading: const Icon(Icons.edit_note),
                                 title:
                                     Text(AppLocalizations.of(context)!.event),
-                                subtitle: Text(state.event!),
+                                subtitle: Text(state.event!.subject),
                                 trailing:
                                     const Icon(Icons.keyboard_arrow_down_sharp),
                                 onTap: () async {
@@ -168,9 +155,10 @@ class MyAccountScreen extends StatelessWidget {
                                       builder: (context) =>
                                           const EventsCustomScrollView());
                                   if (event != null) {
-                                    context
+                                    await context
                                         .read<AppDataCubit>()
-                                        .editEvent(event.subject);
+                                        .saveEvent(event);
+                                    await context.read<UtilitiesCubit>().getUtilities();
                                   }
                                 },
                               ),
@@ -180,20 +168,7 @@ class MyAccountScreen extends StatelessWidget {
                                     Icons.currency_exchange_outlined),
                                 title: Text(
                                     AppLocalizations.of(context)!.currency),
-                                subtitle: Text(state.currency!),
-                                trailing:
-                                    const Icon(Icons.keyboard_arrow_down_sharp),
-                                onTap: () async {
-                                  Currency? currency = await showModalBottomSheet(
-                                      context: context,
-                                      builder: (context) =>
-                                      const CurrenciesCustomScrollView());
-                                  if (currency != null) {
-                                    context
-                                        .read<AppDataCubit>()
-                                        .editCurrency(currency.currencyId);
-                                  }
-                                },
+                                subtitle: Text(state.event!.currency),
                               ),
                             ],
                           );

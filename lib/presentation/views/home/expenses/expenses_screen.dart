@@ -3,9 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/app_data.dart';
-import 'package:qaf/domain/entities/category.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
-import 'package:qaf/presentation/bloc/expenses/categories/categories_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:qaf/presentation/views/home/expenses/expenses_list.dart';
@@ -28,7 +26,7 @@ class ExpensesScreen extends StatelessWidget {
             Center(child: BlocBuilder<AppDataCubit, AppData>(
               builder: (context, state) {
                 return Text(
-                    '${AppLocalizations.of(context)!.event}: ${state.event}',
+                    '${AppLocalizations.of(context)!.event}: ${state.event!.subject}',
                     style: const TextStyle(
                         color: Colors.black,
                         fontSize: 16.0,
@@ -53,53 +51,9 @@ class ExpensesScreen extends StatelessWidget {
                   }
                   return Padding(
                     padding: const EdgeInsets.all(10.0),
-                    child: Column(
-                      children: [
-                        BlocBuilder<CategoriesCubit, CategoriesState>(
-                            builder: (context, state) {
-                          if (state is CategoriesLoadInProgress) {
-                            return const Center(
-                                child: Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: CircularProgressIndicator(),
-                            ));
-                          }
-                          if (state is CategoriesLoadFailure) {
-                            return ErrorViewer(
-                                errorText: state.error,
-                                onRetryClicked: context
-                                    .read<CategoriesCubit>()
-                                    .getCategories);
-                          }
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: DropdownButtonFormField<Category>(
-                              items: (state as CategoriesLoadSuccess)
-                                  .categories
-                                  .map((e) => DropdownMenuItem<Category>(
-                                      value: e,
-                                      child: Text(e.expenseClaimTypeId)))
-                                  .toList(),
-                              onChanged:
-                                  context.read<ExpensesCubit>().categoryFilter,
-                              decoration: InputDecoration(
-                                  label: Text(
-                                      AppLocalizations.of(context)!.category),
-                                  border: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
-                                  enabledBorder: InputBorder.none,
-                                  fillColor: Colors.white,
-                                  filled: true),
-                            ),
-                          );
-                        }),
-                        Expanded(
-                          child: ExpensesList(
-                              expenses:
-                                  (state as ExpensesLoadSuccess).expenses),
-                        )
-                      ],
-                    ),
+                    child: ExpensesList(
+                        expenses:
+                            (state as ExpensesLoadSuccess).expenses),
                   );
                 },
               ),

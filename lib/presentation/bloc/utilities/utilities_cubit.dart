@@ -17,10 +17,9 @@ class UtilitiesCubit extends Cubit<UtilitiesState> {
   Future<void> getUtilities() async{
     emit(UtilitiesLoadInProgress());
     try {
-      final Utilities utilities = await _utilitiesRepository.getUtilities(_appDataCubit.state.event!);
+      final Utilities utilities = await _utilitiesRepository.getUtilities(_appDataCubit.state.event!.subject);
       emit(UtilitiesLoadSuccess(utilities));
-    } catch (error, st) {
-      print(st);
+    } catch (error) {
       emit(UtilitiesLoadFailure(error.toString()));
     }
   }

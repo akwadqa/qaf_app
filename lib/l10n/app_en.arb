@@ -19,5 +19,17 @@
     "remainingAdvance" : "Remaining Advance",
     "settings" : "Settings",
     "logout" : "Logout",
-    "selectACurrency" : "Select a currency"
+    "selectACurrency" : "Select a currency",
+    "newExpense" : "New Expense",
+    "eventName" : "Event Name",
+    "expenseDate" : "Expense Date",
+    "attachFile" : "Attach File",
+    "pleaseSelect" : "Please Select",
+    "takeAPhoto" : "Take a photo",
+    "uploadPhotoFromGallery" : "Upload photo from gallery",
+    "required" : "required",
+    "currencyExchange" : "Currency Exchange",
+    "categories" : "Categories",
+    "expenseAmount" : "Expense Amount",
+    "addNewItem" : "Add New Item"
 }

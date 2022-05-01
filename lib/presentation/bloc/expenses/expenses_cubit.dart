@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:qaf/domain/entities/category.dart';
 import 'package:qaf/domain/entities/expense.dart';
 import 'package:qaf/domain/entities/general_response.dart';
 import 'package:qaf/domain/repositories/expenses_repository.dart';
@@ -21,7 +20,7 @@ class ExpensesCubit extends Cubit<ExpensesState> {
     Future<void> getExpenses([String? category]) async{
       emit(ExpensesLoadInProgress());
       try {
-        final GeneralResponse<List<Expense>> response = await _expensesRepository.getExpenses(_appDataCubit.state.event!);
+        final GeneralResponse<List<Expense>> response = await _expensesRepository.getExpenses(_appDataCubit.state.event!.subject);
         if(response.statusCode == 200){
           if(response.data.isEmpty){
             emit(ExpensesLoadEmpty());
@@ -38,10 +37,11 @@ class ExpensesCubit extends Cubit<ExpensesState> {
         emit(ExpensesLoadFailure(error.toString()));
       }
     }
-    
-    void categoryFilter(Category? category){
-      if(category != null){
-        emit(ExpensesLoadSuccess(_expenses.where((element) => element.employeeExpenses.where((element) => element.employeeExpenseType == category.expenseClaimTypeId).isNotEmpty).toList()));
-      }
-    }
+
+    //TODO Attach this filter with UI
+    // void categoryFilter(Category? category){
+    //   if(category != null){
+    //     emit(ExpensesLoadSuccess(_expenses.where((element) => element.employeeExpenses.where((element) => element.employeeExpenseType == category.expenseClaimTypeId).isNotEmpty).toList()));
+    //   }
+    // }
 }

@@ -33,7 +33,7 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                       hintText: AppLocalizations.of(context)!.email,
                       suffixIcon: const Icon(Icons.email_outlined),
                     ),
-                    validator: context.read<LoginCubit>().validator,
+                    validator: context.read<LoginCubit>().validator(context),
                     onSaved: context.read<LoginCubit>().onSavedEmail,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
@@ -45,7 +45,7 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                         hintText: AppLocalizations.of(context)!.password,
                         suffixIcon: const Icon(Icons.lock_open_outlined)
                     ),
-                    validator: context.read<LoginCubit>().validator,
+                    validator: context.read<LoginCubit>().validator(context),
                     onSaved: context.read<LoginCubit>().onSavedPassword,
                     keyboardType: TextInputType.visiblePassword,
                     textInputAction: TextInputAction.done,

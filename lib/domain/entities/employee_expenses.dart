@@ -1,17 +1,17 @@
 import 'package:equatable/equatable.dart';
 
 class EmployeeExpenses extends Equatable{
-  final String expenseDate;
-  final String employeeExpenseType;
-  final double amount;
-  final double baseAmount;
+  final String? expenseDate;
+  final String? employeeExpenseType;
+  final double? amount;
+  final double? baseAmount;
 
   const EmployeeExpenses
       ({
-      required this.expenseDate,
-      required this.employeeExpenseType,
-      required this.amount,
-      required this.baseAmount
+      this.expenseDate,
+      this.employeeExpenseType,
+      this.amount,
+      this.baseAmount
       });
 
   EmployeeExpenses copyWith({

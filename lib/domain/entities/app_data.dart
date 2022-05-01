@@ -1,24 +1,22 @@
 import 'package:equatable/equatable.dart';
 import 'package:qaf/domain/entities/employee.dart';
+import 'package:qaf/domain/entities/event.dart';
 
 class AppData extends Equatable{
   final Employee? employee;
-  final String? event;
-  final String? currency;
+  final Event? event;
 
-  const AppData({this.employee, this.event, this.currency});
+  const AppData({this.employee, this.event});
 
   AppData copyWith({
     Employee? employee,
-    String? event,
-    String? currency
+    Event? event,
   }) =>
       AppData(
         employee: employee ?? this.employee,
         event: event ?? this.event,
-          currency: currency ?? this.currency
       );
 
   @override
-  List<Object?> get props => [employee, event, currency];
+  List<Object?> get props => [employee, event];
 }

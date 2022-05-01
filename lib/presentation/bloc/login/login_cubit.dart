@@ -6,6 +6,8 @@ import 'package:qaf/domain/entities/employee.dart';
 import 'package:qaf/domain/repositories/employees_repository.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 import 'package:queen_validators/queen_validators.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 part 'login_state.dart';
 
@@ -36,7 +38,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   GlobalKey get formKey => _formKey;
 
-  String? Function(String?)? validator = qValidator([IsRequired()]);
+  String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired(AppLocalizations.of(context)!.required)]);
 
   void onSavedEmail(value) => _username = value;
 
@@ -48,7 +50,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(LoginLoadInProgress());
       try {
         final Employee employee = await _employeesRepository.login(_username!, _password!);
-        await _appDataCubit.setEmployee(employee);
+        await _appDataCubit.saveEmployee(employee);
         emit(LoginLoadSuccess());
       } catch (error) {
         emit(LoginLoadFailure(error.toString()));

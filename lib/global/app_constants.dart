@@ -1,6 +1,7 @@
 abstract class AppConstants{
   static const String appTitle = 'QAF';
-  static const String baseUrl = 'https://erp.qaf.qa/api/method/akwad.api';
+  static const String hostUrl = 'https://erp.qaf.qa';
+  static const String baseUrl = '$hostUrl/api/method/akwad.api';
   static const int dioTimeout = 120000;
 
   ///Images
@@ -8,7 +9,7 @@ abstract class AppConstants{
   static const String logo = '$imagesPrefix/logo.png';
   static const String buildings = '$imagesPrefix/buildings.svg';
   static const String bill = '$imagesPrefix/bill.svg';
-  static const String receipt = '$imagesPrefix/receipt.png';
+  static const String attachment = '$imagesPrefix/attachment.png';
 
   ///Styles
   static const String stylesPrefix = 'assets/styles';
@@ -19,7 +20,6 @@ abstract class AppConstants{
   ///Keys
   static const String employeeKey = 'employee_key';
   static const String eventKey = 'event_key';
-  static const String currencyKey = 'currency_key';
 
   ///Numeric Values
   static const double blurRadius = 6;

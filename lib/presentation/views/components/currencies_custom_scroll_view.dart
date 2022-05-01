@@ -1,10 +1,9 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
-import 'package:qaf/presentation/bloc/events/events_cubit.dart';
-import 'package:qaf/presentation/views/components/components.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:auto_route/auto_route.dart';
+import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
+import 'package:qaf/presentation/views/components/components.dart';
 
 
 
@@ -45,11 +44,9 @@ class CurrenciesCustomScrollView extends StatelessWidget {
                       as CurrenciesLoadSuccess)
                           .currencies[index]
                           .currencyId),
-                      subtitle: state
+                      subtitle: Text(state
                           .currencies[index]
-                          .symbol != null ? Text(state
-                          .currencies[index]
-                          .symbol!) : null,
+                          .symbol),
                       onTap: () =>
                           context.popRoute(state
                               .currencies[index]),

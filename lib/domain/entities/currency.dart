@@ -3,25 +3,25 @@ import 'package:equatable/equatable.dart';
 class Currency extends Equatable{
 
   final String currencyId;
-  final String? symbol;
-  final int enabled;
+  final String symbol;
+  final double? exchangeRate;
 
-  const Currency({required this.currencyId, required this.symbol, required this.enabled});
+  const Currency({required this.currencyId, required this.symbol, required this.exchangeRate});
 
   Currency copyWith({
     String? currencyId,
     String? symbol,
-    int? enabled,
+    double? exchangeRate,
   }) => Currency(
     currencyId: currencyId ?? this.currencyId,
     symbol: symbol ?? this.symbol,
-    enabled: enabled ?? this.enabled,
+    exchangeRate: exchangeRate ?? this.exchangeRate,
   );
 
   @override
   List<Object?> get props => [
     currencyId,
     symbol,
-    enabled,
+    exchangeRate,
   ];
 }
