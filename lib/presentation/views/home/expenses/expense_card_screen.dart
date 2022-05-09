@@ -4,7 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/expense.dart';
 import 'package:qaf/global/app_constants.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:qaf/presentation/bloc/expenses/expense_card_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
@@ -68,7 +67,7 @@ class _Body extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             const CustomBackButton(),
-            Text(expense == null ? AppLocalizations.of(context)!.newExpense : AppLocalizations.of(context)!.expenseDetails,
+            Text(expense == null ? 'New Expense' : 'Expense Details',
                 style: const TextStyle(
                     fontSize: 22.0,
                     fontWeight: FontWeight.bold,
@@ -95,14 +94,13 @@ class _Body extends StatelessWidget {
                                 CustomTextFormField(
                                   initialValue: context.read<ExpenseCardCubit>().eventName,
                                   label:
-                                  AppLocalizations.of(context)!.eventName,
+                                  'Event Name',
                                   isFilled: true,
                                   readOnly: true,
                                 ),
                                 const SizedBox(height: 12),
                                 CustomTextFormField(
-                                  label: AppLocalizations.of(context)!
-                                      .expenseDate,
+                                  label: 'Expense Date',
                                   isFilled: true,
                                   validator: context.read<ExpenseCardCubit>().validator(context),
                                   readOnly: true,
@@ -128,8 +126,7 @@ class _Body extends StatelessWidget {
                       CustomTextFormField(
                         controller: context.read<ExpenseCardCubit>().currencyController,
                         validator: context.read<ExpenseCardCubit>().validator(context),
-                        label: AppLocalizations.of(context)!
-                            .currency,
+                        label: 'Currency',
                         readOnly: true,
                         onTap: expense == null ? () => context.read<ExpenseCardCubit>().onCurrencyTapped(context) : null,
                         suffixIcon: expense == null ? const Icon(Icons.keyboard_arrow_down_sharp) : null,
@@ -138,7 +135,7 @@ class _Body extends StatelessWidget {
                       CustomTextFormField(
                         controller: context.read<ExpenseCardCubit>().currencyExchangeController,
                         label:
-                        AppLocalizations.of(context)!.currencyExchange,
+                        'Currency Exchange',
                         readOnly: true,
                         validator: context.read<ExpenseCardCubit>().validator(context),
                       ),
@@ -159,9 +156,9 @@ class _Body extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if(expense == null) Text(AppLocalizations.of(context)!.addComments, style: const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600, color: Colors.grey)),
+                            if(expense == null) const Text('Add Comments', style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600, color: Colors.grey)),
                             if(expense == null) const SizedBox(height: 10.0),
-                            Text(AppLocalizations.of(context)!.description),
+                            const Text('Description'),
                           ],
                         ),
                       ),
@@ -192,7 +189,7 @@ class _Body extends StatelessWidget {
                           else if(state is ExpenseCardUploadImageFailure){
                             return ErrorViewer(errorText: state.error, onRetryClicked: () => context.read<ExpenseCardCubit>().uploadImage(state.expense));
                           }
-                          return ElevatedButton(onPressed: context.read<ExpenseCardCubit>().saveExpense, child: Text(AppLocalizations.of(context)!.saveExpense));
+                          return ElevatedButton(onPressed: context.read<ExpenseCardCubit>().saveExpense, child: const Text('Save Expense'));
                         }),
                       if(expense == null) const SizedBox(height: 20.0),
                     ],

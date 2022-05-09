@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:qaf/global/app_constants.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:auto_route/auto_route.dart';
 
@@ -25,16 +24,16 @@ class ExpenseImageFormField extends FormField<XFile?> {
               context: context,
               builder: (BuildContext context){
                 return SimpleDialog(
-                  title: Text(AppLocalizations.of(context)!.pleaseSelect),
+                  title: const Text('Please Select'),
                   titleTextStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black, fontSize: 20.0),
                   contentPadding: const EdgeInsets.all(25.0),
                   children: [
-                    _OptionButton(text: AppLocalizations.of(context)!.takeAPhoto, onPressed: () {
+                    _OptionButton(text: 'Take a photo', onPressed: () {
                       _pickImage(ImageSource.camera, (image) => state.didChange(image));
                       context.popRoute();
                     }),
                     const Divider(),
-                    _OptionButton(text: AppLocalizations.of(context)!.uploadPhotoFromGallery, onPressed: () {
+                    _OptionButton(text: 'Upload photo from gallery', onPressed: () {
                       _pickImage(ImageSource.gallery, (image) => state.didChange(image));
                       context.popRoute();
                     }),
@@ -50,7 +49,7 @@ class ExpenseImageFormField extends FormField<XFile?> {
               height: 100.0,
               child: state.value != null ? Image.file(File(state.value!.path)) : (readOnly ? Image.network(url!) : Image.asset(AppConstants.attachment)),
             ),
-            if(!readOnly) Text(AppLocalizations.of(context)!.attachFile, style: const TextStyle(color: AppColors.blue, fontSize: 12.0)),
+            if(!readOnly) const Text('Attach File', style: TextStyle(color: AppColors.blue, fontSize: 12.0)),
             if(state.hasError) Text(state.errorText!, style: TextStyle(color: Theme.of(context).errorColor, fontSize: 12.0))
           ],
         ),

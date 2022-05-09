@@ -4,7 +4,6 @@ import 'package:qaf/domain/entities/employee_expenses.dart';
 import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:qaf/presentation/views/components/custom_text_form_field.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 class EmployeeExpensesList extends StatelessWidget {
@@ -26,8 +25,7 @@ class EmployeeExpensesList extends StatelessWidget {
                     child: Column(
                       children: [
                         CustomTextFormField(
-                          label: AppLocalizations.of(context)!
-                              .category,
+                          label: 'Category',
                           controller: context.read<EmployeeExpensesListCubit>().categoryControllers[index],
                           readOnly: true,
                           validator: context.read<EmployeeExpensesListCubit>().validator(context),
@@ -35,8 +33,7 @@ class EmployeeExpensesList extends StatelessWidget {
                           suffixIcon: const Icon(Icons.keyboard_arrow_down_sharp),
                         ),
                         CustomTextFormField(
-                          label: AppLocalizations.of(context)!
-                              .expenseAmount,
+                          label: 'Expense Amount',
                           controller: context.read<EmployeeExpensesListCubit>().amountControllers[index],
                           validator: context.read<EmployeeExpensesListCubit>().validator(context),
                           keyboardType: TextInputType.number,
@@ -54,10 +51,10 @@ class EmployeeExpensesList extends StatelessWidget {
             onPressed: context.read<EmployeeExpensesListCubit>().addNewItem,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.add, color: AppColors.secondary),
-                  const SizedBox(width: 10.0),
-                  Text(AppLocalizations.of(context)!.addNewItem, style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black))
+                children: const [
+                  Icon(Icons.add, color: AppColors.secondary),
+                  SizedBox(width: 10.0),
+                  Text('Add New Item', style: TextStyle(fontWeight: FontWeight.w600, color: Colors.black))
                 ]),
         )
       ],

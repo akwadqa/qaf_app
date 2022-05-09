@@ -11,7 +11,6 @@ import 'package:qaf/data/repositories/employees_repository_impl.dart';
 import 'package:qaf/data/repositories/events_repository_impl.dart';
 import 'package:qaf/data/repositories/expenses_repository_impl.dart';
 import 'package:qaf/data/repositories/utilities_repository_impl.dart';
-import 'package:qaf/domain/entities/expense.dart';
 import 'package:qaf/domain/repositories/currencies_repository.dart';
 import 'package:qaf/domain/repositories/employees_repository.dart';
 import 'package:qaf/domain/repositories/events_repository.dart';

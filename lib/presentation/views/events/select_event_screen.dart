@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:qaf/domain/entities/app_data.dart';
 import 'package:qaf/domain/entities/event.dart';
@@ -24,7 +23,7 @@ class SelectEventScreen extends StatelessWidget {
               return Column(
                 children: [
                   ListTile(
-                    title: Text(AppLocalizations.of(context)!.selectEvent),
+                    title: const Text('Select Event'),
                     subtitle: state.event != null ? Text(state.event!.eventId) : null,
                     trailing: const Icon(Icons.arrow_forward_ios),
                     onTap: () async {
@@ -38,12 +37,12 @@ class SelectEventScreen extends StatelessWidget {
                   ),
                   const Divider(),
                   ListTile(
-                    title: Text(AppLocalizations.of(context)!.currency),
+                    title: const Text('Currency'),
                     subtitle: state.event != null ? Text(state.event!.currency) : null,
                   ),
                   const Divider(),
                   ListTile(
-                    title: Text(AppLocalizations.of(context)!.country),
+                    title: const Text('Country'),
                     subtitle: state.event != null ? Text(state.event!.country) : null,
                   ),
                 ],
@@ -61,7 +60,7 @@ class SelectEventScreen extends StatelessWidget {
                     }
                     context.replaceRoute(const HomeScreen());
                   },
-                  child: Text(AppLocalizations.of(context)!.save)),
+                  child: const Text('Save')),
               const SizedBox(height: 40.0),
             ],
           ))

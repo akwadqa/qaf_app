@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 
@@ -13,8 +12,7 @@ class CurrenciesCustomScrollView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCustomScrollView(
-      title: AppLocalizations.of(context)!
-          .selectACurrency,
+      title: 'Select a currency',
       body: BlocBuilder<CurrenciesCubit, CurrenciesState>(
         builder: (context, state) {
           if (state is CurrenciesLoadInProgress) {

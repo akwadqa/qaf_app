@@ -33,8 +33,7 @@ class ExpensesCubit extends Cubit<ExpensesState> {
         else{
           emit(ExpensesLoadFailure(response.message));
         }
-      } catch (error, st) {
-        print(st);
+      } catch (error) {
         emit(ExpensesLoadFailure(error.toString()));
       }
     }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:qaf/domain/entities/expense.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 
 class EmployeeExpensesTable extends StatelessWidget {
@@ -18,11 +17,11 @@ class EmployeeExpensesTable extends StatelessWidget {
           0 : FlexColumnWidth(2.0)
         },
         children: [
-          TableRow(
+          const TableRow(
             children: [
-              _Text(AppLocalizations.of(context)!.category, color: Colors.grey, fontWeight: FontWeight.w600),
-              _Text(AppLocalizations.of(context)!.amount, color: Colors.grey, fontWeight: FontWeight.w600),
-              _Text(AppLocalizations.of(context)!.baseAmount, color: Colors.grey, fontWeight: FontWeight.w600)
+              _Text('Category', color: Colors.grey, fontWeight: FontWeight.w600),
+              _Text('Amount', color: Colors.grey, fontWeight: FontWeight.w600),
+              _Text('Base Amount', color: Colors.grey, fontWeight: FontWeight.w600)
             ]
           ),
           ...List<TableRow>.generate(expense.employeeExpenses.length, (index) => TableRow(

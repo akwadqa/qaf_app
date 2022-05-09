@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qaf/presentation/bloc/events/events_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:auto_route/auto_route.dart';
 
 
@@ -13,8 +12,7 @@ class EventsCustomScrollView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCustomScrollView(
-      title: AppLocalizations.of(context)!
-          .selectEvent,
+      title: 'Select Event',
       body: BlocBuilder<EventsCubit, EventsState>(
         builder: (context, state) {
           if (state is EventsLoadInProgress) {

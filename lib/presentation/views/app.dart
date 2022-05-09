@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/router/app_router.gr.dart';
 import 'package:qaf/presentation/theme/app_theme.dart';
@@ -18,8 +17,6 @@ class App extends StatelessWidget {
       routerDelegate: _appRouter.delegate(),
       routeInformationParser:
           _appRouter.defaultRouteParser(includePrefixMatches: true),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 }

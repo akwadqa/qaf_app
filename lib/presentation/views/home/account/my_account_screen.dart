@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/app_data.dart';
@@ -29,8 +28,8 @@ class MyAccountScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SizedBox(height: MediaQuery.of(context).size.height/7),
-                Text(AppLocalizations.of(context)!.myAccount,
-                    style: const TextStyle(
+                const Text('My Account',
+                    style: TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary)),
@@ -60,14 +59,12 @@ class MyAccountScreen extends StatelessWidget {
                                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                       children: [
                                         AmountWidget(
-                                            text: AppLocalizations.of(context)!
-                                                .totalAdvance,
+                                            text: 'Total Advance',
                                             value:
                                             '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${state.utilities.totalAdvance}'),
                                         const VerticalDivider(),
                                         AmountWidget(
-                                            text: AppLocalizations.of(context)!
-                                                .expenses,
+                                            text: 'Expenses',
                                             value:
                                             '${state.utilities.baseCurrency} ${state.utilities.totalExpense}'),
                                       ],
@@ -89,10 +86,8 @@ class MyAccountScreen extends StatelessWidget {
                                                 fontSize: 20.0,
                                                 color: Colors.black,
                                                 fontWeight: FontWeight.w600)),
-                                        Text(
-                                            AppLocalizations.of(context)!
-                                                .remainingAdvance,
-                                            style: const TextStyle(
+                                        const Text('Remaining Advance',
+                                            style: TextStyle(
                                                 fontWeight: FontWeight.w600,
                                                 color: AppColors.gray,
                                                 fontSize: 12.0))
@@ -105,12 +100,12 @@ class MyAccountScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 30.0),
-                        Align(
+                        const Align(
                             alignment: AlignmentDirectional.centerStart,
                             child: Padding(
-                              padding: const EdgeInsetsDirectional.only(start: 20.0),
-                              child: Text(AppLocalizations.of(context)!.settings,
-                                  style: const TextStyle(
+                              padding: EdgeInsetsDirectional.only(start: 20.0),
+                              child: Text('Settings',
+                                  style: TextStyle(
                                       color: AppColors.darkGray,
                                       fontSize: 18.0,
                                       fontWeight: FontWeight.w600)),
@@ -147,7 +142,7 @@ class MyAccountScreen extends StatelessWidget {
                                       ListTile(
                                         leading: const Icon(Icons.edit_note),
                                         title:
-                                            Text(AppLocalizations.of(context)!.event),
+                                            const Text('Event'),
                                         subtitle: Text(state.event!.eventId),
                                         trailing:
                                             const Icon(Icons.keyboard_arrow_down_sharp),
@@ -168,8 +163,7 @@ class MyAccountScreen extends StatelessWidget {
                                       ListTile(
                                         leading: const Icon(
                                             Icons.currency_exchange_outlined),
-                                        title: Text(
-                                            AppLocalizations.of(context)!.currency),
+                                        title: const Text('Currency'),
                                         subtitle: Text(state.event!.currency),
                                       ),
                                     ],
@@ -179,7 +173,7 @@ class MyAccountScreen extends StatelessWidget {
                               const Divider(),
                               ListTile(
                                 leading: const Icon(Icons.exit_to_app_rounded),
-                                title: Text(AppLocalizations.of(context)!.logout),
+                                title: const Text('Logout'),
                                 onTap: context.read<AppDataCubit>().logout,
                               ),
                             ],

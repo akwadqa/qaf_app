@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/global/app_constants.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qaf/presentation/bloc/login/login_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:qaf/presentation/router/app_router.gr.dart';
@@ -29,9 +28,9 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                     Image.asset(AppConstants.logo, width: 200, height: 100),
                     const SizedBox(height: 30.0),
                     TextFormField(
-                      decoration: InputDecoration(
-                        hintText: AppLocalizations.of(context)!.email,
-                        suffixIcon: const Icon(Icons.email_outlined),
+                      decoration: const InputDecoration(
+                        hintText: 'Email',
+                        suffixIcon: Icon(Icons.email_outlined),
                       ),
                       validator: context.read<LoginCubit>().validator(context),
                       onSaved: context.read<LoginCubit>().onSavedEmail,
@@ -41,9 +40,9 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                     const SizedBox(height: 10.0),
                     TextFormField(
                       obscureText: true,
-                      decoration: InputDecoration(
-                          hintText: AppLocalizations.of(context)!.password,
-                          suffixIcon: const Icon(Icons.lock_open_outlined)
+                      decoration: const InputDecoration(
+                          hintText: 'Password',
+                          suffixIcon: Icon(Icons.lock_open_outlined)
                       ),
                       validator: context.read<LoginCubit>().validator(context),
                       onSaved: context.read<LoginCubit>().onSavedPassword,
@@ -52,7 +51,7 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                     ),
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
-                        child: TextButton(onPressed: (){}, child: Text(AppLocalizations.of(context)!.forgotPassword))),
+                        child: TextButton(onPressed: (){}, child: const Text('Forgot Password?'))),
                     const SizedBox(height: 20.0),
                     BlocConsumer<LoginCubit, LoginState>(
                       listenWhen: (previousState, currentState) => currentState is LoginLoadSuccess || currentState is LoginAndSelectEventLoadSuccess,
@@ -72,7 +71,7 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                           return ErrorViewer(errorText: state.error, onRetryClicked: context.read<LoginCubit>().login);
                         }
                         else{
-                          return ElevatedButton(onPressed: context.read<LoginCubit>().login, child: Text(AppLocalizations.of(context)!.login));
+                          return ElevatedButton(onPressed: context.read<LoginCubit>().login, child: const Text('Login'));
                         }
                       }
                     )

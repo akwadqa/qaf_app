@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:qaf/domain/entities/currency.dart';
 import 'package:qaf/domain/entities/expense.dart';
@@ -62,11 +61,11 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
   XFile? _image;
   String? _description;
 
-  String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired(AppLocalizations.of(context)!.required)]);
+  String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired()]);
 
   String? Function(XFile?)? imageValidator(BuildContext context) => (XFile? image){
     if(image == null){
-      return AppLocalizations.of(context)!.required;
+      return ;
     }
   };
 

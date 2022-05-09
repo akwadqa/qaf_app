@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/app_data.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
@@ -18,7 +17,7 @@ class ExpensesScreen extends StatelessWidget {
       create: (_) => getIt<ExpensesCubit>(),
       child: Scaffold(
         appBar: AppBar(
-          title: Text(AppLocalizations.of(context)!.expenses),
+          title: const Text('Expenses'),
           centerTitle: true,
         ),
         body: Column(
@@ -26,7 +25,7 @@ class ExpensesScreen extends StatelessWidget {
             Center(child: BlocBuilder<AppDataCubit, AppData>(
               builder: (context, state) {
                 return Text(
-                    '${AppLocalizations.of(context)!.event}: ${state.event!.eventId}',
+                    'Event: ${state.event!.eventId}',
                     style: const TextStyle(
                         color: Colors.black,
                         fontSize: 16.0,

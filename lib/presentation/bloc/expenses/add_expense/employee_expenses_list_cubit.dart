@@ -4,7 +4,6 @@ import 'package:qaf/domain/entities/category.dart';
 import 'package:qaf/domain/entities/employee_expenses.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:queen_validators/queen_validators.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 class EmployeeExpensesListCubit extends Cubit<List<EmployeeExpenses>> {
@@ -37,5 +36,5 @@ class EmployeeExpensesListCubit extends Cubit<List<EmployeeExpenses>> {
     emit([...state]);
   }
 
-  String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired(AppLocalizations.of(context)!.required)]);
+  String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired()]);
 }
