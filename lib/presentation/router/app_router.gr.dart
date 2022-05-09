@@ -15,7 +15,7 @@ import 'package:flutter/material.dart' as _i8;
 
 import '../views/events/select_event_screen.dart' as _i2;
 import '../views/home/account/my_account_screen.dart' as _i6;
-import '../views/home/add_expense/add_expense_screen.dart' as _i4;
+import '../views/home/expenses/expense_card_screen.dart' as _i4;
 import '../views/home/expenses/expenses_screen.dart' as _i5;
 import '../views/home/home_screen.dart' as _i3;
 import '../views/login/login_screen.dart' as _i1;
@@ -38,9 +38,12 @@ class AppRouter extends _i7.RootStackRouter {
       return _i7.MaterialPageX<dynamic>(
           routeData: routeData, child: const _i3.HomeScreen());
     },
-    AddExpenseScreen.name: (routeData) {
+    ExpenseCardScreen.name: (routeData) {
+      final args = routeData.argsAs<ExpenseCardScreenArgs>(
+          orElse: () => const ExpenseCardScreenArgs());
       return _i7.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i4.AddExpenseScreen());
+          routeData: routeData,
+          child: _i4.ExpenseCardScreen(key: args.key, id: args.id));
     },
     ExpensesScreen.name: (routeData) {
       return _i7.MaterialPageX<dynamic>(
@@ -62,7 +65,7 @@ class AppRouter extends _i7.RootStackRouter {
           _i7.RouteConfig(MyAccountScreen.name,
               path: 'my-account-screen', parent: HomeScreen.name)
         ]),
-        _i7.RouteConfig(AddExpenseScreen.name, path: '/add-expense-screen')
+        _i7.RouteConfig(ExpenseCardScreen.name, path: '/expense-card-screen')
       ];
 }
 
@@ -93,12 +96,27 @@ class HomeScreen extends _i7.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i4.AddExpenseScreen]
-class AddExpenseScreen extends _i7.PageRouteInfo<void> {
-  const AddExpenseScreen()
-      : super(AddExpenseScreen.name, path: '/add-expense-screen');
+/// [_i4.ExpenseCardScreen]
+class ExpenseCardScreen extends _i7.PageRouteInfo<ExpenseCardScreenArgs> {
+  ExpenseCardScreen({_i8.Key? key, String? id})
+      : super(ExpenseCardScreen.name,
+            path: '/expense-card-screen',
+            args: ExpenseCardScreenArgs(key: key, id: id));
 
-  static const String name = 'AddExpenseScreen';
+  static const String name = 'ExpenseCardScreen';
+}
+
+class ExpenseCardScreenArgs {
+  const ExpenseCardScreenArgs({this.key, this.id});
+
+  final _i8.Key? key;
+
+  final String? id;
+
+  @override
+  String toString() {
+    return 'ExpenseCardScreenArgs{key: $key, id: $id}';
+  }
 }
 
 /// generated route for

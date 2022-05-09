@@ -1,0 +1,209 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:qaf/dependency_injection.dart';
+import 'package:qaf/domain/entities/expense.dart';
+import 'package:qaf/global/app_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:qaf/presentation/bloc/expenses/expense_card_cubit.dart';
+import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
+import 'package:qaf/presentation/theme/app_colors.dart';
+import 'package:qaf/presentation/theme/app_theme.dart';
+import 'package:qaf/presentation/views/components/components.dart';
+import 'package:qaf/presentation/views/home/expenses/add_expense/employee_expenses_list.dart';
+import 'package:qaf/presentation/views/home/expenses/employee_expenses_table.dart';
+import 'package:qaf/presentation/views/home/expenses/expense_image_form_field.dart';
+
+class ExpenseCardScreen extends StatelessWidget implements AutoRouteWrapper {
+  const ExpenseCardScreen({Key? key, this.id}) : super(key: key);
+  final String? id;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          SvgPicture.asset(AppConstants.pinkCurvedStyle, fit: BoxFit.fill),
+          Form(
+            key: context.read<ExpenseCardCubit>().formKey,
+            child: id != null ? BlocBuilder<ExpenseCardCubit, ExpenseCardState>(
+              builder: (BuildContext context, state) {
+                if(state is ExpenseCardLoadInProgress){
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (state is ExpenseCardLoadFailure) {
+                  return ErrorViewer(
+                      errorText: state.error,
+                      onRetryClicked:
+                      context.read<ExpenseCardCubit>().initial);
+                }
+                return _Body(expense: (state as ExpenseCardLoadSuccess).expense);
+              },
+            ) : const _Body(),
+          )
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget wrappedRoute(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<ExpenseCardCubit>(param1: id, param2: _),
+      child: this,
+    );
+  }
+}
+
+class _Body extends StatelessWidget {
+  const _Body({Key? key, this.expense}) : super(key: key);
+  final Expense? expense;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(height: MediaQuery.of(context).size.height/7),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            const CustomBackButton(),
+            Text(expense == null ? AppLocalizations.of(context)!.newExpense : AppLocalizations.of(context)!.expenseDetails,
+                style: const TextStyle(
+                    fontSize: 22.0,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary)),
+            const Opacity(opacity: 0.0, child: CustomBackButton()),
+          ],
+        ),
+        const SizedBox(height: 15.0),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(15.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 3,
+                            child: Column(
+                              children: [
+                                CustomTextFormField(
+                                  initialValue: context.read<ExpenseCardCubit>().eventName,
+                                  label:
+                                  AppLocalizations.of(context)!.eventName,
+                                  isFilled: true,
+                                  readOnly: true,
+                                ),
+                                const SizedBox(height: 12),
+                                CustomTextFormField(
+                                  label: AppLocalizations.of(context)!
+                                      .expenseDate,
+                                  isFilled: true,
+                                  validator: context.read<ExpenseCardCubit>().validator(context),
+                                  readOnly: true,
+                                  controller: context.read<ExpenseCardCubit>().expenseDateController,
+                                  suffixIcon: expense == null ? const Icon(Icons.edit) : null,
+                                  onTap: expense == null ? () => context.read<ExpenseCardCubit>().onExpenseDateTapped(context) : null,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                              child: ExpenseImageFormField(
+                                  context: context,
+                                  validator: context.read<ExpenseCardCubit>().imageValidator(context),
+                                  onSaved: context.read<ExpenseCardCubit>().onSavedImage,
+                                  readOnly: expense != null,
+                                url: expense?.image,
+                              )
+                          )
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      CustomTextFormField(
+                        controller: context.read<ExpenseCardCubit>().currencyController,
+                        validator: context.read<ExpenseCardCubit>().validator(context),
+                        label: AppLocalizations.of(context)!
+                            .currency,
+                        readOnly: true,
+                        onTap: expense == null ? () => context.read<ExpenseCardCubit>().onCurrencyTapped(context) : null,
+                        suffixIcon: expense == null ? const Icon(Icons.keyboard_arrow_down_sharp) : null,
+                      ),
+                      const SizedBox(height: 12),
+                      CustomTextFormField(
+                        controller: context.read<ExpenseCardCubit>().currencyExchangeController,
+                        label:
+                        AppLocalizations.of(context)!.currencyExchange,
+                        readOnly: true,
+                        validator: context.read<ExpenseCardCubit>().validator(context),
+                      ),
+                    ],
+                  ),
+                ),
+                expense == null ? BlocProvider(
+                    create: (_) => getIt<EmployeeExpensesListCubit>(),
+                    child: const EmployeeExpensesList()) : EmployeeExpensesTable(expense: expense!),
+                const SizedBox(height: 20.0),
+                Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(15.0),
+                  child: Column(
+                    children: [
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if(expense == null) Text(AppLocalizations.of(context)!.addComments, style: const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600, color: Colors.grey)),
+                            if(expense == null) const SizedBox(height: 10.0),
+                            Text(AppLocalizations.of(context)!.description),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 5.0),
+                      TextFormField(
+                        readOnly: expense != null,
+                        decoration: const InputDecoration(
+                            enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.grey, width: AppTheme.inputBorderWidth), borderRadius: AppTheme.inputBorderRadius)
+                        ),
+                        initialValue: expense?.description,
+                        validator: context.read<ExpenseCardCubit>().validator(context),
+                        onSaved: context.read<ExpenseCardCubit>().onSavedDescription,
+                      ),
+                      if(expense == null) const SizedBox(height: 20.0),
+                      if(expense == null) BlocConsumer<ExpenseCardCubit, ExpenseCardState>(
+                        listener: (BuildContext context, ExpenseCardState state) {
+                          if(state is ExpenseCardLoadSuccess){
+                            context.popRoute();
+                          }
+                        },
+                        builder: (BuildContext context, ExpenseCardState state) {
+                          if(state is ExpenseCardLoadInProgress){
+                            return const CircularProgressIndicator();
+                          }
+                          else if(state is ExpenseCardLoadFailure){
+                            return ErrorViewer(errorText: state.error, onRetryClicked: context.read<ExpenseCardCubit>().saveExpense);
+                          }
+                          else if(state is ExpenseCardUploadImageFailure){
+                            return ErrorViewer(errorText: state.error, onRetryClicked: () => context.read<ExpenseCardCubit>().uploadImage(state.expense));
+                          }
+                          return ElevatedButton(onPressed: context.read<ExpenseCardCubit>().saveExpense, child: Text(AppLocalizations.of(context)!.saveExpense));
+                        }),
+                      if(expense == null) const SizedBox(height: 20.0),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+

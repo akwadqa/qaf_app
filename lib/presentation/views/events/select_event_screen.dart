@@ -25,7 +25,7 @@ class SelectEventScreen extends StatelessWidget {
                 children: [
                   ListTile(
                     title: Text(AppLocalizations.of(context)!.selectEvent),
-                    subtitle: state.event != null ? Text(state.event!.subject) : null,
+                    subtitle: state.event != null ? Text(state.event!.eventId) : null,
                     trailing: const Icon(Icons.arrow_forward_ios),
                     onTap: () async {
                       event = await showModalBottomSheet(

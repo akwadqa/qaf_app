@@ -3,8 +3,8 @@ import 'package:qaf/domain/entities/currency.dart';
 class CurrencyModel extends Currency {
   const CurrencyModel({
     required final String currencyId,
-    required final String symbol,
-    required final double? exchangeRate,
+    final String? symbol,
+    final double? exchangeRate,
   }) : super(
     currencyId: currencyId,
     symbol: symbol,

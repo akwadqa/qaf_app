@@ -11,16 +11,17 @@ import 'package:qaf/data/repositories/employees_repository_impl.dart';
 import 'package:qaf/data/repositories/events_repository_impl.dart';
 import 'package:qaf/data/repositories/expenses_repository_impl.dart';
 import 'package:qaf/data/repositories/utilities_repository_impl.dart';
+import 'package:qaf/domain/entities/expense.dart';
 import 'package:qaf/domain/repositories/currencies_repository.dart';
 import 'package:qaf/domain/repositories/employees_repository.dart';
 import 'package:qaf/domain/repositories/events_repository.dart';
 import 'package:qaf/domain/repositories/expenses_repository.dart';
 import 'package:qaf/domain/repositories/utilities_repository.dart';
-import 'package:qaf/presentation/bloc/add_expense/add_expense_cubit.dart';
-import 'package:qaf/presentation/bloc/add_expense/employee_expenses_list/employee_expenses_list_cubit.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
 import 'package:qaf/presentation/bloc/events/events_cubit.dart';
+import 'package:qaf/presentation/bloc/expenses/expense_card_cubit.dart';
+import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/categories/categories_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
@@ -41,7 +42,7 @@ void setup() {
   getIt.registerLazySingleton(() => EventsCubit(getIt()));
   getIt.registerLazySingleton<ExpensesRemoteDataSource>(() => ExpensesRemoteDataSourceImpl(getIt()));
   getIt.registerLazySingleton<ExpensesRepository>(() => ExpensesRepositoryImpl(getIt()));
-  getIt.registerFactory(() => ExpensesCubit(getIt(), getIt()));
+  getIt.registerLazySingleton(() => ExpensesCubit(getIt(), getIt()));
   getIt.registerLazySingleton(() => CategoriesCubit(getIt()));
   getIt.registerLazySingleton<UtilitiesRemoteDataSource>(() => UtilitiesRemoteDataSourceImpl(getIt()));
   getIt.registerLazySingleton<UtilitiesRepository>(() => UtilitiesRepositoryImpl(getIt()));
@@ -49,6 +50,6 @@ void setup() {
   getIt.registerLazySingleton<CurrenciesRemoteDataSource>(() => CurrenciesRemoteDataSourceImpl(getIt()));
   getIt.registerLazySingleton<CurrenciesRepository>(() => CurrenciesRepositoryImpl(getIt()));
   getIt.registerFactory(() => CurrenciesCubit(getIt()));
-  getIt.registerFactory(() => AddExpenseCubit(getIt()));
-  getIt.registerFactory(() => EmployeeExpensesListCubit());
+  getIt.registerLazySingleton(() => EmployeeExpensesListCubit());
+  getIt.registerFactoryParam<ExpenseCardCubit, String?, void>((id, _) => ExpenseCardCubit(getIt(), getIt(), getIt(), id, getIt()));
 }

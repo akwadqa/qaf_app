@@ -52,18 +52,18 @@ abstract class AppTheme{
     enabledBorder: _inputBorder,
     focusedBorder: _inputBorder,
     errorBorder: OutlineInputBorder(
-        borderSide: BorderSide(width: _inputBorderWidth, color: Theme.of(context).colorScheme.error),
-        borderRadius: _inputBorderRadius
+        borderSide: BorderSide(width: inputBorderWidth, color: Theme.of(context).colorScheme.error),
+        borderRadius: inputBorderRadius
     )
   );
 
   static const InputBorder _inputBorder = OutlineInputBorder(
-      borderSide: BorderSide(width: _inputBorderWidth, color: AppColors.primary),
-      borderRadius: _inputBorderRadius
+      borderSide: BorderSide(width: inputBorderWidth, color: AppColors.primary),
+      borderRadius: inputBorderRadius
   );
 
-  static const double _inputBorderWidth = 0.5;
-  static const BorderRadius _inputBorderRadius = BorderRadius.all(Radius.circular(8.0));
+  static const double inputBorderWidth = 0.5;
+  static const BorderRadius inputBorderRadius = BorderRadius.all(Radius.circular(8.0));
 
   static MaterialColor createMaterialColor(Color color) {
     List strengths = <double>[.05];

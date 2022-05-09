@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget {
           return CustomBottomNavigationBar(
             currentIndex: tabsRouter.activeIndex,
             onPressed: tabsRouter.setActiveIndex,
-            onFloatingActionButtonPressed: () => context.pushRoute(const AddExpenseScreen()),
+            onFloatingActionButtonPressed: () => context.pushRoute(ExpenseCardScreen()),
             labels: [
               AppLocalizations.of(context)!.expense,
               AppLocalizations.of(context)!.account,

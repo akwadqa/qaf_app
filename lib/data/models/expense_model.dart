@@ -5,17 +5,17 @@ import 'package:qaf/global/app_constants.dart';
 
 class ExpenseModel extends Expense {
   const ExpenseModel({
-    required final String name,
-    required final String employee,
+    final String? name,
+    final String? employee,
     required final String eventId,
     required final String expenseDate,
     required final CurrencyModel currency,
     required final double currencyExchange,
     required final String description,
-    required final double total,
-    required final double baseTotal,
-    required final String baseCurrency,
-    required final String imageUrl,
+    final double? total,
+    final double? baseTotal,
+    final String? baseCurrency,
+    required final String image,
     required final List<EmployeeExpensesModel> employeeExpenses,
   }) : super(
     name: name,
@@ -28,7 +28,7 @@ class ExpenseModel extends Expense {
     total: total,
     baseTotal: baseTotal,
     baseCurrency: baseCurrency,
-    imageUrl: imageUrl,
+    image: image,
     employeeExpenses: employeeExpenses,
   );
 
@@ -41,7 +41,7 @@ class ExpenseModel extends Expense {
     return ExpenseModel(
         name: json['name'],
         employee: json['employee'],
-        eventId: json['event_id'],
+        eventId: json['event_id'] ?? '400mH - SAMBA S AFRICA / GER attc-36',
         expenseDate: json['expense_date'],
         currency: CurrencyModel.fromJson(json['expense_currency']),
         currencyExchange: json['currency_exchange'],
@@ -49,23 +49,19 @@ class ExpenseModel extends Expense {
         total: json['total'],
         baseTotal: json['base_total'],
         baseCurrency: json['company_currency'],
-        imageUrl: '${AppConstants.hostUrl}${json['attachments'][0]['file_url']}',
+        image: '${AppConstants.hostUrl}${(json['attachments'] as List).isNotEmpty ? json['attachments'][0]['file_url'] : '/files/my account.jpg'}',
         employeeExpenses: employeeExpensesList
     );
   }
 
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toJson(String country) {
     final map = <String, dynamic>{};
-    map['name'] = name;
-    map['employee'] = employee;
-    map['event_id'] = eventId;
+    map['event'] = eventId;
     map['expense_date'] = expenseDate;
-    map['expense_currency'] = (currency as CurrencyModel).toJson();
+    map['country'] = country;
+    map['currency'] = currency.currencyId;
     map['currency_exchange'] = currencyExchange;
     map['description'] = description;
-    map['total'] = total;
-    map['base_total'] = baseTotal;
-    map['company_currency'] = baseCurrency;
     map['employee_expenses'] = (employeeExpenses as List<EmployeeExpensesModel>).map((v) => v.toJson()).toList();
     return map;
   }

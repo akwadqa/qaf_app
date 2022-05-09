@@ -3,10 +3,10 @@ import 'package:equatable/equatable.dart';
 class Currency extends Equatable{
 
   final String currencyId;
-  final String symbol;
+  final String? symbol;
   final double? exchangeRate;
 
-  const Currency({required this.currencyId, required this.symbol, required this.exchangeRate});
+  const Currency({required this.currencyId, this.symbol, this.exchangeRate});
 
   Currency copyWith({
     String? currencyId,

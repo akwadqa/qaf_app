@@ -26,7 +26,7 @@ class ExpensesScreen extends StatelessWidget {
             Center(child: BlocBuilder<AppDataCubit, AppData>(
               builder: (context, state) {
                 return Text(
-                    '${AppLocalizations.of(context)!.event}: ${state.event!.subject}',
+                    '${AppLocalizations.of(context)!.event}: ${state.event!.eventId}',
                     style: const TextStyle(
                         color: Colors.black,
                         fontSize: 16.0,

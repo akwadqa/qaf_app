@@ -28,159 +28,165 @@ class MyAccountScreen extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 20.0),
-                  child: Text(AppLocalizations.of(context)!.myAccount,
-                      style: const TextStyle(
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary)),
-                ),
+                SizedBox(height: MediaQuery.of(context).size.height/7),
+                Text(AppLocalizations.of(context)!.myAccount,
+                    style: const TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary)),
                 const SizedBox(height: 20.0),
-                Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.all(20.0),
-                  child: BlocBuilder<UtilitiesCubit, UtilitiesState>(
-                    builder: (context, state) {
-                      if (state is UtilitiesLoadInProgress) {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                      if (state is UtilitiesLoadFailure) {
-                        return ErrorViewer(
-                            errorText: state.error,
-                            onRetryClicked:
-                                context.read<UtilitiesCubit>().getUtilities);
-                      }
-                      return Column(
-                        children: [
-                          IntrinsicHeight(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                AmountWidget(
-                                    text: AppLocalizations.of(context)!
-                                        .totalAdvance,
-                                    value:
-                                    '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${state.utilities.totalAdvance}'),
-                                const VerticalDivider(),
-                                AmountWidget(
-                                    text: AppLocalizations.of(context)!
-                                        .expenses,
-                                    value:
-                                    '${state.utilities.baseCurrency} ${state.utilities.totalExpense}'),
-                              ],
-                            ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Container(
+                          color: Colors.white,
+                          padding: const EdgeInsets.all(20.0),
+                          child: BlocBuilder<UtilitiesCubit, UtilitiesState>(
+                            builder: (context, state) {
+                              if (state is UtilitiesLoadInProgress) {
+                                return const Center(child: CircularProgressIndicator());
+                              }
+                              if (state is UtilitiesLoadFailure) {
+                                return ErrorViewer(
+                                    errorText: state.error,
+                                    onRetryClicked:
+                                        context.read<UtilitiesCubit>().getUtilities);
+                              }
+                              return Column(
+                                children: [
+                                  IntrinsicHeight(
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        AmountWidget(
+                                            text: AppLocalizations.of(context)!
+                                                .totalAdvance,
+                                            value:
+                                            '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${state.utilities.totalAdvance}'),
+                                        const VerticalDivider(),
+                                        AmountWidget(
+                                            text: AppLocalizations.of(context)!
+                                                .expenses,
+                                            value:
+                                            '${state.utilities.baseCurrency} ${state.utilities.totalExpense}'),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20.0),
+                                  Container(
+                                    width: double.infinity,
+                                    decoration: const BoxDecoration(
+                                        color: AppColors.lightGray,
+                                        borderRadius:
+                                            BorderRadius.all(Radius.circular(5.0))),
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                            '${state.utilities.availableBalance} ${state.utilities.baseCurrency}',
+                                            style: const TextStyle(
+                                                fontSize: 20.0,
+                                                color: Colors.black,
+                                                fontWeight: FontWeight.w600)),
+                                        Text(
+                                            AppLocalizations.of(context)!
+                                                .remainingAdvance,
+                                            style: const TextStyle(
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.gray,
+                                                fontSize: 12.0))
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              );
+                            },
                           ),
-                          const SizedBox(height: 20.0),
-                          Container(
-                            width: double.infinity,
-                            decoration: const BoxDecoration(
-                                color: AppColors.lightGray,
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(5.0))),
-                            padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              children: [
-                                Text(
-                                    '${state.utilities.availableBalance} ${state.utilities.baseCurrency}',
-                                    style: const TextStyle(
-                                        fontSize: 20.0,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w600)),
-                                Text(
-                                    AppLocalizations.of(context)!
-                                        .remainingAdvance,
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.gray,
-                                        fontSize: 12.0))
-                              ],
-                            ),
-                          )
-                        ],
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 30.0),
-                Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 20.0),
-                      child: Text(AppLocalizations.of(context)!.settings,
-                          style: const TextStyle(
-                              color: AppColors.darkGray,
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.w600)),
-                    )),
-                const SizedBox(height: 8.0),
-                Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.all(20.0),
-                  child: Column(
-                    children: [
-                      ListTile(
-                        leading: const Icon(Icons.account_circle_outlined),
-                        title: Text(context
-                            .read<AppDataCubit>()
-                            .state
-                            .employee!
-                            .fullName),
-                        subtitle: Text(context
-                            .read<AppDataCubit>()
-                            .state
-                            .employee!
-                            .userName),
-                      ),
-                      const Divider(),
-                      BlocConsumer<AppDataCubit, AppData>(
-                        listener: (previousState, currentState){
-                          if(currentState == const AppData()){
-                            context.router.replace(const LoginScreen());
-                          }
-                        },
-                        builder: (context, state) {
-                          return Column(
+                        ),
+                        const SizedBox(height: 30.0),
+                        Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Padding(
+                              padding: const EdgeInsetsDirectional.only(start: 20.0),
+                              child: Text(AppLocalizations.of(context)!.settings,
+                                  style: const TextStyle(
+                                      color: AppColors.darkGray,
+                                      fontSize: 18.0,
+                                      fontWeight: FontWeight.w600)),
+                            )),
+                        const SizedBox(height: 8.0),
+                        Container(
+                          color: Colors.white,
+                          padding: const EdgeInsets.all(20.0),
+                          child: Column(
                             children: [
                               ListTile(
-                                leading: const Icon(Icons.edit_note),
-                                title:
-                                    Text(AppLocalizations.of(context)!.event),
-                                subtitle: Text(state.event!.subject),
-                                trailing:
-                                    const Icon(Icons.keyboard_arrow_down_sharp),
-                                onTap: () async {
-                                  Event? event = await showModalBottomSheet(
-                                      context: context,
-                                      builder: (context) =>
-                                          const EventsCustomScrollView());
-                                  if (event != null) {
-                                    await context
-                                        .read<AppDataCubit>()
-                                        .saveEvent(event);
-                                    await context.read<UtilitiesCubit>().getUtilities();
+                                leading: const Icon(Icons.account_circle_outlined),
+                                title: Text(context
+                                    .read<AppDataCubit>()
+                                    .state
+                                    .employee!
+                                    .fullName),
+                                subtitle: Text(context
+                                    .read<AppDataCubit>()
+                                    .state
+                                    .employee!
+                                    .userName),
+                              ),
+                              const Divider(),
+                              BlocConsumer<AppDataCubit, AppData>(
+                                listener: (previousState, currentState){
+                                  if(currentState == const AppData()){
+                                    context.router.replace(const LoginScreen());
                                   }
+                                },
+                                builder: (context, state) {
+                                  return Column(
+                                    children: [
+                                      ListTile(
+                                        leading: const Icon(Icons.edit_note),
+                                        title:
+                                            Text(AppLocalizations.of(context)!.event),
+                                        subtitle: Text(state.event!.eventId),
+                                        trailing:
+                                            const Icon(Icons.keyboard_arrow_down_sharp),
+                                        onTap: () async {
+                                          Event? event = await showModalBottomSheet(
+                                              context: context,
+                                              builder: (context) =>
+                                                  const EventsCustomScrollView());
+                                          if (event != null) {
+                                            await context
+                                                .read<AppDataCubit>()
+                                                .saveEvent(event);
+                                            await context.read<UtilitiesCubit>().getUtilities();
+                                          }
+                                        },
+                                      ),
+                                      const Divider(),
+                                      ListTile(
+                                        leading: const Icon(
+                                            Icons.currency_exchange_outlined),
+                                        title: Text(
+                                            AppLocalizations.of(context)!.currency),
+                                        subtitle: Text(state.event!.currency),
+                                      ),
+                                    ],
+                                  );
                                 },
                               ),
                               const Divider(),
                               ListTile(
-                                leading: const Icon(
-                                    Icons.currency_exchange_outlined),
-                                title: Text(
-                                    AppLocalizations.of(context)!.currency),
-                                subtitle: Text(state.event!.currency),
+                                leading: const Icon(Icons.exit_to_app_rounded),
+                                title: Text(AppLocalizations.of(context)!.logout),
+                                onTap: context.read<AppDataCubit>().logout,
                               ),
                             ],
-                          );
-                        },
-                      ),
-                      const Divider(),
-                      ListTile(
-                        leading: const Icon(Icons.exit_to_app_rounded),
-                        title: Text(AppLocalizations.of(context)!.logout),
-                        onTap: context.read<AppDataCubit>().logout,
-                      ),
-                    ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],

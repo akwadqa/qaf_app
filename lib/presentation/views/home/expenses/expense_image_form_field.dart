@@ -12,13 +12,15 @@ class ExpenseImageFormField extends FormField<XFile?> {
     final void Function(XFile?)? onSaved,
     final String? Function(XFile?)? validator,
     required final BuildContext context,
+    final bool readOnly = false,
+    final String? url
   }) : super(
     onSaved: onSaved,
       validator: validator,
       key: key,
     builder: (FormFieldState<XFile?> state){
       return InkWell(
-        onTap: (){
+        onTap: readOnly ? null : (){
           showDialog(
               context: context,
               builder: (BuildContext context){
@@ -46,9 +48,9 @@ class ExpenseImageFormField extends FormField<XFile?> {
             SizedBox(
               width: 70.0,
               height: 100.0,
-              child: state.value != null ? Image.file(File(state.value!.path)) : Image.asset(AppConstants.attachment),
+              child: state.value != null ? Image.file(File(state.value!.path)) : (readOnly ? Image.network(url!) : Image.asset(AppConstants.attachment)),
             ),
-            Text(AppLocalizations.of(context)!.attachFile, style: const TextStyle(color: AppColors.blue, fontSize: 12.0)),
+            if(!readOnly) Text(AppLocalizations.of(context)!.attachFile, style: const TextStyle(color: AppColors.blue, fontSize: 12.0)),
             if(state.hasError) Text(state.errorText!, style: TextStyle(color: Theme.of(context).errorColor, fontSize: 12.0))
           ],
         ),

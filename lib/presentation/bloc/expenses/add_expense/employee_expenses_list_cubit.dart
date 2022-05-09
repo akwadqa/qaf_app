@@ -28,5 +28,14 @@ class EmployeeExpensesListCubit extends Cubit<List<EmployeeExpenses>> {
     }
   }
 
+  void onSaved(String? value, int index) => state[index] = state[index].copyWith(amount: double.parse(value!));
+
+  void addNewItem(){
+    state.add(const EmployeeExpenses());
+    categoryControllers.add(TextEditingController());
+    amountControllers.add(TextEditingController());
+    emit([...state]);
+  }
+
   String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired(AppLocalizations.of(context)!.required)]);
 }

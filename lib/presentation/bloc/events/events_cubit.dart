@@ -17,7 +17,7 @@ class EventsCubit extends Cubit<EventsState> {
     emit(EventsLoadInProgress());
     try {
       final GeneralResponse<List<Event>> response = await _eventsRepository.getEvents();
-      if(response.statusCode == 200){
+      if(response.error != true){
         if(response.data.isEmpty){
           emit(EventsLoadEmpty());
         }

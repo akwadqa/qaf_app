@@ -1,0 +1,146 @@
+import 'dart:convert';
+
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:qaf/domain/entities/currency.dart';
+import 'package:qaf/domain/entities/expense.dart';
+import 'package:qaf/domain/entities/general_response.dart';
+import 'package:qaf/domain/repositories/expenses_repository.dart';
+import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
+import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
+import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
+import 'package:qaf/presentation/views/components/components.dart';
+import 'package:queen_validators/queen_validators.dart';
+import 'package:qaf/global/extensions.dart';
+
+part 'expense_card_state.dart';
+
+class ExpenseCardCubit extends Cubit<ExpenseCardState> {
+  ExpenseCardCubit(this._appDataCubit, this._expensesRepository, this._employeeExpensesListCubit, this._id, this._expensesCubit) : super(ExpenseCardInitial()){
+    initial();
+  }
+
+  final AppDataCubit _appDataCubit;
+  final ExpensesRepository _expensesRepository;
+  final EmployeeExpensesListCubit _employeeExpensesListCubit;
+  final String? _id;
+  final ExpensesCubit _expensesCubit;
+
+  Future<void> initial() async {
+    if(_id != null){
+      await _getExpenseDetails();
+    }
+    _eventName = _id == null ? _appDataCubit.state.event!.eventId : (state as ExpenseCardLoadSuccess).expense.eventId;
+    _currencyController.text = _id == null ? _appDataCubit.state.event!.currency : (state as ExpenseCardLoadSuccess).expense.currency.currencyId;
+    _currencyExchangeController.text = _id == null ? _appDataCubit.state.event!.currencyExchange.toString() : (state as ExpenseCardLoadSuccess).expense.currencyExchange.toString();
+    _expenseDateController.text = _id == null ? DateTime.now().formattedDate : (state as ExpenseCardLoadSuccess).expense.expenseDate;
+  }
+
+  Future<void> _getExpenseDetails() async {
+    emit(ExpenseCardLoadInProgress());
+    try {
+    final GeneralResponse<Expense> response = await _expensesRepository.getExpenseDetails(_id!);
+    if(response.error != true){
+    emit(ExpenseCardLoadSuccess(response.data));
+    }
+    else{
+    emit(ExpenseCardLoadFailure(response.message));
+    }
+    } catch (error) {
+    emit(ExpenseCardLoadFailure(error.toString()));
+    }
+  }
+
+  final GlobalKey<FormState> _formKey = GlobalKey();
+  GlobalKey get formKey => _formKey;
+
+  late String _eventName;
+  String get eventName => _eventName;
+  XFile? _image;
+  String? _description;
+
+  String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired(AppLocalizations.of(context)!.required)]);
+
+  String? Function(XFile?)? imageValidator(BuildContext context) => (XFile? image){
+    if(image == null){
+      return AppLocalizations.of(context)!.required;
+    }
+  };
+
+  void onSavedImage(XFile? value) => _image = value;
+
+  void onSavedDescription(String? value) => _description = value;
+
+  final TextEditingController _expenseDateController = TextEditingController();
+  final TextEditingController _currencyController = TextEditingController();
+  final TextEditingController _currencyExchangeController = TextEditingController();
+
+  TextEditingController get expenseDateController => _expenseDateController;
+  TextEditingController get currencyController => _currencyController;
+  TextEditingController get currencyExchangeController => _currencyExchangeController;
+
+  Future<void> onExpenseDateTapped(BuildContext context) async {
+    DateTime? date = await showDatePicker(context: context, initialDate: DateTime.now(), firstDate: DateTime(DateTime.now().year - 10), lastDate: DateTime(DateTime.now().year + 10));
+    if(date != null){
+      _expenseDateController.text = date.formattedDate;
+    }
+  }
+
+  Future<void> onCurrencyTapped(BuildContext context) async {
+    Currency? currency = await showModalBottomSheet(
+        context: context,
+        builder: (context) =>
+        const CurrenciesCustomScrollView());
+    if (currency != null) {
+      _currencyController.text = currency.currencyId;
+      _currencyExchangeController.text = currency.exchangeRate!.toString();
+    }
+  }
+
+  Future<void> saveExpense() async {
+    if(_formKey.currentState!.validate()){
+      _formKey.currentState!.save();
+      emit(ExpenseCardLoadInProgress());
+      try {
+        final expense = Expense(
+            eventId: _eventName,
+            expenseDate: _expenseDateController.text,
+            currency: Currency(currencyId: _currencyController.text),
+            currencyExchange: double.parse(_currencyExchangeController.text),
+            description: _description!,
+            image: base64Encode(await _image!.readAsBytes()),
+            employeeExpenses: _employeeExpensesListCubit.state
+        );
+        final GeneralResponse<Expense> response = await _expensesRepository.postExpense(expense, _appDataCubit.state.event!.country);
+        if(response.error != true){
+          await uploadImage(response.data.copyWith(image: base64Encode(await _image!.readAsBytes())));
+        }
+        else{
+          emit(ExpenseCardLoadFailure(response.message));
+        }
+      } catch (error) {
+        emit(ExpenseCardLoadFailure(error.toString()));
+      }
+    }
+  }
+
+  Future<void> uploadImage(Expense expense) async {
+    emit(ExpenseCardLoadInProgress());
+    try {
+      final GeneralResponse<String> response = await _expensesRepository.uploadImage(_image!.name, expense.image, expense.name!);
+      if(response.error != true){
+        Expense newExpense = expense.copyWith(image: response.data);
+        emit(ExpenseCardLoadSuccess(newExpense));
+        _expensesCubit.addExpense(newExpense);
+      }
+      else{
+        emit(ExpenseCardUploadImageFailure(response.message, expense));
+      }
+    } catch (error) {
+      emit(ExpenseCardUploadImageFailure(error.toString(), expense));
+    }
+  }
+}

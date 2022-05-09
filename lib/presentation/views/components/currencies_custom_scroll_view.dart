@@ -46,7 +46,7 @@ class CurrenciesCustomScrollView extends StatelessWidget {
                           .currencyId),
                       subtitle: Text(state
                           .currencies[index]
-                          .symbol),
+                          .symbol!),
                       onTap: () =>
                           context.popRoute(state
                               .currencies[index]),

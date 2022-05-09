@@ -1,46 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:qaf/domain/entities/expense.dart';
+import 'package:qaf/presentation/router/app_router.gr.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
+import 'package:auto_route/auto_route.dart';
 
 class ExpensesItem extends StatelessWidget {
   const ExpensesItem({Key? key, required this.expenseItem}) : super(key: key);
   final Expense expenseItem;
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Row(
-        children: [
-          Expanded(child: Image.network(expenseItem.imageUrl)),
-          Expanded(flex: 3, child: DefaultTextStyle.merge(
-            style: const TextStyle(color: Colors.black, fontSize: 15.0, fontWeight: FontWeight.w600),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15.0),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(expenseItem.name),
-                      Text('${expenseItem.currency.currencyId} ${expenseItem.total}', style: const TextStyle(fontSize: 12.0))
-                    ],
-                  ),
-                  const SizedBox(height: 5.0),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                      child: Text(expenseItem.description, style: Theme.of(context).textTheme.subtitle2!.copyWith(color: AppColors.darkGray))),
-                  const Divider(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(expenseItem.expenseDate, style: const TextStyle(fontSize: 12.0)),
-                      Text('${expenseItem.baseCurrency} ${expenseItem.baseTotal}', style: const TextStyle(fontSize: 14.0))
-                    ],
-                  )
-                ],
+    return InkWell(
+      onTap: () => context.pushRoute(ExpenseCardScreen(id: expenseItem.name)),
+      child: Card(
+        child: Row(
+          children: [
+            Expanded(child: Image.network(expenseItem.image)),
+            Expanded(flex: 3, child: DefaultTextStyle.merge(
+              style: const TextStyle(color: Colors.black, fontSize: 15.0, fontWeight: FontWeight.w600),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15.0),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(expenseItem.name!),
+                        Text('${expenseItem.currency.currencyId} ${expenseItem.total}', style: const TextStyle(fontSize: 12.0))
+                      ],
+                    ),
+                    const SizedBox(height: 5.0),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                        child: Text(expenseItem.description, style: Theme.of(context).textTheme.subtitle2!.copyWith(color: AppColors.darkGray))),
+                    const Divider(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(expenseItem.expenseDate, style: const TextStyle(fontSize: 12.0)),
+                        Text('${expenseItem.baseCurrency} ${expenseItem.baseTotal}', style: const TextStyle(fontSize: 14.0))
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
-          )),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

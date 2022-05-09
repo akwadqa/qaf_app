@@ -31,5 +31,11 @@
     "currencyExchange" : "Currency Exchange",
     "categories" : "Categories",
     "expenseAmount" : "Expense Amount",
-    "addNewItem" : "Add New Item"
+    "addNewItem" : "Add New Item",
+    "addComments" : "Add Comments",
+    "description" : "Description",
+    "saveExpense" : "Save Expense",
+    "expenseDetails" : "Expense Details",
+    "amount" : "Amount",
+    "baseAmount" : "Base Amount"
 }

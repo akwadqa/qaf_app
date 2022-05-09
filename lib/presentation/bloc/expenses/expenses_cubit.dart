@@ -21,7 +21,7 @@ class ExpensesCubit extends Cubit<ExpensesState> {
       emit(ExpensesLoadInProgress());
       try {
         final GeneralResponse<List<Expense>> response = await _expensesRepository.getExpenses(_appDataCubit.state.event!.subject);
-        if(response.statusCode == 200){
+        if(response.error != true){
           if(response.data.isEmpty){
             emit(ExpensesLoadEmpty());
           }
@@ -33,15 +33,13 @@ class ExpensesCubit extends Cubit<ExpensesState> {
         else{
           emit(ExpensesLoadFailure(response.message));
         }
-      } catch (error) {
+      } catch (error, st) {
+        print(st);
         emit(ExpensesLoadFailure(error.toString()));
       }
     }
 
-    //TODO Attach this filter with UI
-    // void categoryFilter(Category? category){
-    //   if(category != null){
-    //     emit(ExpensesLoadSuccess(_expenses.where((element) => element.employeeExpenses.where((element) => element.employeeExpenseType == category.expenseClaimTypeId).isNotEmpty).toList()));
-    //   }
-    // }
+    void addExpense(Expense expense){
+      emit(ExpensesLoadSuccess([expense, ..._expenses]));
+    }
 }

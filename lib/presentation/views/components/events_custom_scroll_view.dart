@@ -43,7 +43,7 @@ class EventsCustomScrollView extends StatelessWidget {
                       title: Text((state
                       as EventsLoadSuccess)
                           .events[index]
-                          .subject),
+                          .eventId),
                       onTap: () =>
                           context.popRoute(state
                               .events[index]),

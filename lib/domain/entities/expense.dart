@@ -3,32 +3,34 @@ import 'package:qaf/domain/entities/currency.dart';
 import 'package:qaf/domain/entities/employee_expenses.dart';
 
 class Expense extends Equatable{
-  final String name;
-  final String employee;
+  final String? name;
+  final String? employee;
   final String eventId;
   final String expenseDate;
   final Currency currency;
   final double currencyExchange;
   final String description;
-  final double total;
-  final double baseTotal;
-  final String baseCurrency;
-  final String imageUrl;
+  final double? total;
+  final double? baseTotal;
+  final String? baseCurrency;
+  final String image;
+  final String? imageName;
   final List<EmployeeExpenses> employeeExpenses;
 
   const Expense
       ({
-      required this.name,
-      required this.employee,
+      this.name,
+      this.employee,
       required this.eventId,
       required this.expenseDate,
       required this.currency,
       required this.currencyExchange,
       required this.description,
-      required this.total,
-      required this.baseTotal,
-      required this.baseCurrency,
-      required this.imageUrl,
+      this.total,
+      this.baseTotal,
+      this.baseCurrency,
+      required this.image,
+      this.imageName,
       required this.employeeExpenses
       });
 
@@ -42,7 +44,8 @@ class Expense extends Equatable{
     double? total,
     double? baseTotal,
     String? baseCurrency,
-    String? imageUrl,
+    String? image,
+    String? imageName,
     List<EmployeeExpenses>? employeeExpenses,
   }) => Expense(
     name: name ?? this.name,
@@ -55,7 +58,8 @@ class Expense extends Equatable{
     total: total ?? this.total,
     baseTotal: baseTotal ?? this.baseTotal,
     baseCurrency: baseCurrency ?? this.baseCurrency,
-    imageUrl: imageUrl ?? this.imageUrl,
+    image: image ?? this.image,
+    imageName: imageName ?? this.imageName,
     employeeExpenses: employeeExpenses ?? this.employeeExpenses,
   );
 
@@ -71,7 +75,8 @@ class Expense extends Equatable{
     total,
     baseTotal,
     baseCurrency,
-    imageUrl,
+    image,
+    imageName,
     employeeExpenses
   ];
 }

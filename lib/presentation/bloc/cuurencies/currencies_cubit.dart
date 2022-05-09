@@ -17,7 +17,7 @@ class CurrenciesCubit extends Cubit<CurrenciesState> {
     emit(CurrenciesLoadInProgress());
     try {
       final GeneralResponse<List<Currency>> response = await _currenciesRepository.getCurrencies();
-      if(response.statusCode == 200){
+      if(response.error != true){
         if(response.data.isEmpty){
           emit(CurrenciesLoadEmpty());
         }

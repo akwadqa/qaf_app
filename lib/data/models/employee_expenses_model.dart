@@ -2,10 +2,10 @@ import 'package:qaf/domain/entities/employee_expenses.dart';
 
 class EmployeeExpensesModel extends EmployeeExpenses {
   const EmployeeExpensesModel({
-    required final String expenseDate,
+    final String? expenseDate,
     required final String employeeExpenseType,
     required final double amount,
-    required final double baseAmount,
+    final double? baseAmount,
   }) : super(
     expenseDate: expenseDate,
     employeeExpenseType: employeeExpenseType,
@@ -24,10 +24,8 @@ class EmployeeExpensesModel extends EmployeeExpenses {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['expense_date'] = expenseDate;
     map['employee_expense_type'] = employeeExpenseType;
     map['amount'] = amount;
-    map['base_amount'] = baseAmount;
     return map;
   }
 

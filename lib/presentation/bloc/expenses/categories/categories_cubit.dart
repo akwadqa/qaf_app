@@ -16,7 +16,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     emit(CategoriesLoadInProgress());
     try {
       final GeneralResponse<List<Category>> response = await _expensesRepository.getCategories();
-      if(response.statusCode == 200){
+      if(response.error != true){
         if(response.data.isEmpty){
           emit(CategoriesLoadEmpty());
         }
