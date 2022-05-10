@@ -14,7 +14,7 @@ class ExpensesItem extends StatelessWidget {
       child: Card(
         child: Row(
           children: [
-            Expanded(child: Image.network(expenseItem.image)),
+            Expanded(child: Image.network(expenseItem.image, height: 110.0, fit: BoxFit.cover)),
             Expanded(flex: 3, child: DefaultTextStyle.merge(
               style: const TextStyle(color: Colors.black, fontSize: 15.0, fontWeight: FontWeight.w600),
               child: Padding(

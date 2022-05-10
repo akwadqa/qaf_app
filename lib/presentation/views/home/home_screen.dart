@@ -8,22 +8,25 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AutoTabsScaffold(
-        routes: const [
-          ExpensesScreen(),
-          MyAccountScreen(),
-        ],
-        bottomNavigationBuilder: (_, tabsRouter) {
-          return CustomBottomNavigationBar(
-            currentIndex: tabsRouter.activeIndex,
-            onPressed: tabsRouter.setActiveIndex,
-            onFloatingActionButtonPressed: () => context.pushRoute(ExpenseCardScreen()),
-            labels: const [
-              'Expense',
-              'Account',
-            ],
-          );
-        },
-      );
+    return SafeArea(
+      top: false,
+      child: AutoTabsScaffold(
+          routes: const [
+            ExpensesScreen(),
+            MyAccountScreen(),
+          ],
+          bottomNavigationBuilder: (_, tabsRouter) {
+            return CustomBottomNavigationBar(
+              currentIndex: tabsRouter.activeIndex,
+              onPressed: tabsRouter.setActiveIndex,
+              onFloatingActionButtonPressed: () => context.pushRoute(ExpenseCardScreen()),
+              labels: const [
+                'Expense',
+                'Account',
+              ],
+            );
+          },
+        ),
+    );
   }
 }

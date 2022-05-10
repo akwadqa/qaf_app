@@ -24,6 +24,8 @@ dependencies:
   queen_validators: ^1.0.0
   flutter_secure_storage: ^5.0.2
   image_picker: ^0.8.5
+  easy_image_viewer: ^1.0.4
+  intl: ^0.17.0
 
 dev_dependencies:
   flutter_test:

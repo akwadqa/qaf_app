@@ -15,6 +15,7 @@ class CustomTextFormField extends StatelessWidget {
     this.controller,
     this.initialValue,
     this.suffixIcon,
+    this.maxLines
   }) : super(key: key);
 
   final String label;
@@ -27,6 +28,7 @@ class CustomTextFormField extends StatelessWidget {
   final TextEditingController? controller;
   final String? initialValue;
   final Widget? suffixIcon;
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +48,7 @@ class CustomTextFormField extends StatelessWidget {
         keyboardType: keyboardType,
         validator: validator,
         onSaved: onSaved,
+        maxLines: maxLines,
       ),
     );
   }

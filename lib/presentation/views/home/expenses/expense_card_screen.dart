@@ -19,29 +19,32 @@ class ExpenseCardScreen extends StatelessWidget implements AutoRouteWrapper {
   final String? id;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          SvgPicture.asset(AppConstants.pinkCurvedStyle, fit: BoxFit.fill),
-          Form(
-            key: context.read<ExpenseCardCubit>().formKey,
-            child: id != null ? BlocBuilder<ExpenseCardCubit, ExpenseCardState>(
-              builder: (BuildContext context, state) {
-                if(state is ExpenseCardLoadInProgress){
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (state is ExpenseCardLoadFailure) {
-                  return ErrorViewer(
-                      errorText: state.error,
-                      onRetryClicked:
-                      context.read<ExpenseCardCubit>().initial);
-                }
-                return _Body(expense: (state as ExpenseCardLoadSuccess).expense);
-              },
-            ) : const _Body(),
-          )
-        ],
+    return SafeArea(
+      top: false,
+      child: Scaffold(
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            SvgPicture.asset(AppConstants.pinkCurvedStyle, fit: BoxFit.fill),
+            Form(
+              key: context.read<ExpenseCardCubit>().formKey,
+              child: id != null ? BlocBuilder<ExpenseCardCubit, ExpenseCardState>(
+                builder: (BuildContext context, state) {
+                  if(state is ExpenseCardLoadInProgress){
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (state is ExpenseCardLoadFailure) {
+                    return ErrorViewer(
+                        errorText: state.error,
+                        onRetryClicked:
+                        context.read<ExpenseCardCubit>().initial);
+                  }
+                  return _Body(expense: (state as ExpenseCardLoadSuccess).expense);
+                },
+              ) : const _Body(),
+            )
+          ],
+        ),
       ),
     );
   }
@@ -85,6 +88,8 @@ class _Body extends StatelessWidget {
                   padding: const EdgeInsets.all(15.0),
                   child: Column(
                     children: [
+                      if(expense != null) Align(alignment: AlignmentDirectional.centerEnd, child: Text(expense!.name!, style: Theme.of(context).textTheme.titleMedium)),
+                      if(expense != null) const SizedBox(height: 20.0),
                       Row(
                         children: [
                           Expanded(
@@ -97,6 +102,7 @@ class _Body extends StatelessWidget {
                                   'Event Name',
                                   isFilled: true,
                                   readOnly: true,
+                                  maxLines: context.read<ExpenseCardCubit>().eventName.length > 40 ? 2 : null,
                                 ),
                                 const SizedBox(height: 12),
                                 CustomTextFormField(
@@ -111,6 +117,7 @@ class _Body extends StatelessWidget {
                               ],
                             ),
                           ),
+                          const SizedBox(width: 10.0),
                           Expanded(
                               child: ExpenseImageFormField(
                                   context: context,

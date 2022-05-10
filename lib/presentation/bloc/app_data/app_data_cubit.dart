@@ -4,10 +4,12 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:qaf/data/models/employee_model.dart';
 import 'package:qaf/data/models/event_model.dart';
+import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/app_data.dart';
 import 'package:qaf/domain/entities/employee.dart';
 import 'package:qaf/domain/entities/event.dart';
 import 'package:qaf/global/app_constants.dart';
+import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 
 class AppDataCubit extends Cubit<AppData> {
   AppDataCubit(this._flutterSecureStorage) : super(const AppData());
@@ -25,7 +27,6 @@ class AppDataCubit extends Cubit<AppData> {
     if(stringEvent != null){
       event = EventModel.fromJson(jsonDecode(stringEvent));
     }
-
     AppData appData = AppData(employee: employee, event: event);
     emit(appData);
   }
@@ -45,6 +46,7 @@ class AppDataCubit extends Cubit<AppData> {
   Future<void> logout() async {
     await _flutterSecureStorage.delete(key: AppConstants.employeeKey);
     await _flutterSecureStorage.delete(key: AppConstants.eventKey);
+    await getIt.resetLazySingleton<ExpensesCubit>();
     emit(const AppData());
   }
 }

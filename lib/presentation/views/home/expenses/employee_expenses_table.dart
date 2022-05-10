@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:qaf/domain/entities/expense.dart';
+import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
+import 'package:intl/intl.dart';
 
 class EmployeeExpensesTable extends StatelessWidget {
   const EmployeeExpensesTable({Key? key, required this.expense}) : super(key: key);
@@ -27,15 +29,15 @@ class EmployeeExpensesTable extends StatelessWidget {
           ...List<TableRow>.generate(expense.employeeExpenses.length, (index) => TableRow(
             children: [
               _Text(expense.employeeExpenses[index].employeeExpenseType!),
-              _Text('${expense.currency.currencyId} ${expense.employeeExpenses[index].amount}'),
-              _Text('${expense.baseCurrency} ${expense.employeeExpenses[index].baseAmount}'),
+              _Text('${expense.currency.symbol} ${NumberFormat.currency(symbol: '').format(expense.employeeExpenses[index].amount)}'),
+              _Text('${AppConstants.baseCurrencySymbol} ${NumberFormat.currency(symbol: '').format(expense.employeeExpenses[index].baseAmount)}'),
             ]
           )),
           TableRow(
               children: [
                 const SizedBox(),
-                _Text('${expense.currency.currencyId} ${expense.total}', fontSize: 13.0, fontWeight: FontWeight.w600),
-                _Text('${expense.baseCurrency} ${expense.baseTotal}', fontSize: 13.0, fontWeight: FontWeight.w600)
+                _Text('${expense.currency.symbol} ${NumberFormat.currency(symbol: '').format(expense.total)}', fontSize: 13.0, fontWeight: FontWeight.w600),
+                _Text('${AppConstants.baseCurrencySymbol} ${NumberFormat.currency(symbol: '').format(expense.baseTotal)}', fontSize: 13.0, fontWeight: FontWeight.w600)
               ]
           ),
         ],

@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="qa.qaf.qaf">
+    <uses-permission android:name="android.permission.INTERNET"/>
    <application
         android:label="qaf"
         android:name="${applicationName}"

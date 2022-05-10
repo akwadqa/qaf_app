@@ -3,6 +3,7 @@ abstract class AppConstants{
   static const String hostUrl = 'https://erp.qaf.qa';
   static const String baseUrl = '$hostUrl/api/method/akwad.api';
   static const int dioTimeout = 120000;
+  static const String baseCurrencySymbol = 'QAR';
 
   ///Images
   static const String imagesPrefix = 'assets/images';

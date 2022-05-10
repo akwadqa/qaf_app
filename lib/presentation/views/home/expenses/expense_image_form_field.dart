@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:qaf/global/app_constants.dart';
@@ -19,7 +20,10 @@ class ExpenseImageFormField extends FormField<XFile?> {
       key: key,
     builder: (FormFieldState<XFile?> state){
       return InkWell(
-        onTap: readOnly ? null : (){
+        onTap: readOnly ? (){
+          final imageProvider = Image.network(url!).image;
+          showImageViewer(context, imageProvider);
+        } : (){
           showDialog(
               context: context,
               builder: (BuildContext context){
@@ -45,9 +49,9 @@ class ExpenseImageFormField extends FormField<XFile?> {
         child: Column(
           children: [
             SizedBox(
-              width: 70.0,
-              height: 100.0,
-              child: state.value != null ? Image.file(File(state.value!.path)) : (readOnly ? Image.network(url!) : Image.asset(AppConstants.attachment)),
+              height: 130.0,
+              child: state.value != null ? _RoundedCorners(
+                  child: Image.file(File(state.value!.path), fit: BoxFit.cover)) : (readOnly ? _RoundedCorners(child: Image.network(url!, fit: BoxFit.cover)) : Image.asset(AppConstants.attachment, fit: BoxFit.cover)),
             ),
             if(!readOnly) const Text('Attach File', style: TextStyle(color: AppColors.blue, fontSize: 12.0)),
             if(state.hasError) Text(state.errorText!, style: TextStyle(color: Theme.of(context).errorColor, fontSize: 12.0))
@@ -81,3 +85,16 @@ class _OptionButton extends StatelessWidget {
     return TextButton(onPressed: onPressed, child: Align(alignment: AlignmentDirectional.centerStart, child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black, fontSize: 16.0))));
   }
 }
+
+class _RoundedCorners extends StatelessWidget {
+  const _RoundedCorners({Key? key, required this.child}) : super(key: key);
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: const BorderRadius.all(Radius.circular(5.0)),
+      child: child,
+    );
+  }
+}
+

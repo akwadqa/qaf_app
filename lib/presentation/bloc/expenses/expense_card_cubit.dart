@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/currency.dart';
 import 'package:qaf/domain/entities/expense.dart';
 import 'package:qaf/domain/entities/general_response.dart';
@@ -141,5 +142,11 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
     } catch (error) {
       emit(ExpenseCardUploadImageFailure(error.toString(), expense));
     }
+  }
+
+  @override
+  Future<void> close() async {
+    await getIt.resetLazySingleton<EmployeeExpensesListCubit>();
+    return super.close();
   }
 }
