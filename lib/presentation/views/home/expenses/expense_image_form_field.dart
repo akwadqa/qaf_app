@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:qaf/presentation/views/components/components.dart';
 
 class ExpenseImageFormField extends FormField<XFile?> {
   ExpenseImageFormField({Key? key,
@@ -50,8 +51,8 @@ class ExpenseImageFormField extends FormField<XFile?> {
           children: [
             SizedBox(
               height: 130.0,
-              child: state.value != null ? _RoundedCorners(
-                  child: Image.file(File(state.value!.path), fit: BoxFit.cover)) : (readOnly ? _RoundedCorners(child: Image.network(url!, fit: BoxFit.cover)) : Image.asset(AppConstants.attachment, fit: BoxFit.cover)),
+              child: state.value != null ? AppRoundedCorners(
+                  child: Image.file(File(state.value!.path), fit: BoxFit.cover)) : (readOnly ? AppRoundedCorners(child: Image.network(url!, fit: BoxFit.cover)) : Image.asset(AppConstants.attachment, fit: BoxFit.cover)),
             ),
             if(!readOnly) const Text('Attach File', style: TextStyle(color: AppColors.blue, fontSize: 12.0)),
             if(state.hasError) Text(state.errorText!, style: TextStyle(color: Theme.of(context).errorColor, fontSize: 12.0))
@@ -83,18 +84,6 @@ class _OptionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton(onPressed: onPressed, child: Align(alignment: AlignmentDirectional.centerStart, child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black, fontSize: 16.0))));
-  }
-}
-
-class _RoundedCorners extends StatelessWidget {
-  const _RoundedCorners({Key? key, required this.child}) : super(key: key);
-  final Widget child;
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: const BorderRadius.all(Radius.circular(5.0)),
-      child: child,
-    );
   }
 }
 

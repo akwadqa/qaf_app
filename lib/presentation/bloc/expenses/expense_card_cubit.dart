@@ -15,6 +15,7 @@ import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:queen_validators/queen_validators.dart';
 import 'package:qaf/global/extensions.dart';
+import 'package:intl/intl.dart' as intl;
 
 part 'expense_card_state.dart';
 
@@ -36,7 +37,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
     _eventName = _id == null ? _appDataCubit.state.event!.eventId : (state as ExpenseCardLoadSuccess).expense.eventId;
     _currencyController.text = _id == null ? _appDataCubit.state.event!.currency : (state as ExpenseCardLoadSuccess).expense.currency.currencyId;
     _currencyExchangeController.text = _id == null ? _appDataCubit.state.event!.currencyExchange.toString() : (state as ExpenseCardLoadSuccess).expense.currencyExchange.toString();
-    _expenseDateController.text = _id == null ? DateTime.now().formattedDate : (state as ExpenseCardLoadSuccess).expense.expenseDate;
+    _expenseDateController.text = _id == null ? DateTime.now().formattedDate : intl.DateFormat.yMMMMd().format(DateTime.parse((state as ExpenseCardLoadSuccess).expense.expenseDate));
   }
 
   Future<void> _getExpenseDetails() async {

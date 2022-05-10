@@ -10,6 +10,7 @@ import 'package:qaf/domain/entities/employee.dart';
 import 'package:qaf/domain/entities/event.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
+import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
 
 class AppDataCubit extends Cubit<AppData> {
   AppDataCubit(this._flutterSecureStorage) : super(const AppData());
@@ -41,12 +42,19 @@ class AppDataCubit extends Cubit<AppData> {
     setEvent(event);
   }
 
+  Future<void> updateEvent(Event event) async{
+    await saveEvent(event);
+    await getIt<UtilitiesCubit>().getUtilities();
+    await getIt<ExpensesCubit>().getExpenses();
+  }
+
   void setEvent(Event event) => emit(state.copyWith(event: event));
 
   Future<void> logout() async {
     await _flutterSecureStorage.delete(key: AppConstants.employeeKey);
     await _flutterSecureStorage.delete(key: AppConstants.eventKey);
     await getIt.resetLazySingleton<ExpensesCubit>();
+    await getIt.resetLazySingleton<UtilitiesCubit>();
     emit(const AppData());
   }
 }

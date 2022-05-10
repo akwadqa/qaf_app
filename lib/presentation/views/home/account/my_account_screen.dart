@@ -6,6 +6,7 @@ import 'package:qaf/domain/entities/app_data.dart';
 import 'package:qaf/domain/entities/event.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
+import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
 import 'package:qaf/presentation/router/app_router.gr.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
@@ -154,8 +155,7 @@ class MyAccountScreen extends StatelessWidget {
                                           if (event != null) {
                                             await context
                                                 .read<AppDataCubit>()
-                                                .saveEvent(event);
-                                            await context.read<UtilitiesCubit>().getUtilities();
+                                                .updateEvent(event);
                                           }
                                         },
                                       ),

@@ -20,7 +20,7 @@ class ExpensesCubit extends Cubit<ExpensesState> {
     Future<void> getExpenses([String? category]) async{
       emit(ExpensesLoadInProgress());
       try {
-        final GeneralResponse<List<Expense>> response = await _expensesRepository.getExpenses(_appDataCubit.state.event!.subject);
+        final GeneralResponse<List<Expense>> response = await _expensesRepository.getExpenses(_appDataCubit.state.event!.eventId);
         if(response.error != true){
           if(response.data.isEmpty){
             emit(ExpensesLoadEmpty());

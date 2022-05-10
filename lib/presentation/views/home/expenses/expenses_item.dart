@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:qaf/domain/entities/expense.dart';
 import 'package:qaf/presentation/router/app_router.gr.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:qaf/presentation/views/components/app_rounded_corners.dart';
 
 class ExpensesItem extends StatelessWidget {
   const ExpensesItem({Key? key, required this.expenseItem}) : super(key: key);
@@ -14,7 +16,7 @@ class ExpensesItem extends StatelessWidget {
       child: Card(
         child: Row(
           children: [
-            Expanded(child: Image.network(expenseItem.image, height: 110.0, fit: BoxFit.cover)),
+            Expanded(child: AppRoundedCorners(child: Image.network(expenseItem.image, height: 110.0, fit: BoxFit.cover))),
             Expanded(flex: 3, child: DefaultTextStyle.merge(
               style: const TextStyle(color: Colors.black, fontSize: 15.0, fontWeight: FontWeight.w600),
               child: Padding(
@@ -25,7 +27,7 @@ class ExpensesItem extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(expenseItem.name!),
-                        Text('${expenseItem.currency.currencyId} ${expenseItem.total}', style: const TextStyle(fontSize: 12.0))
+                        Text('${expenseItem.currency.symbol} ${NumberFormat.currency(symbol: '').format(expenseItem.total)}', style: const TextStyle(fontSize: 12.0))
                       ],
                     ),
                     const SizedBox(height: 5.0),
@@ -36,8 +38,8 @@ class ExpensesItem extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(expenseItem.expenseDate, style: const TextStyle(fontSize: 12.0)),
-                        Text('${expenseItem.baseCurrency} ${expenseItem.baseTotal}', style: const TextStyle(fontSize: 14.0))
+                        Text(DateFormat.yMMMMd().format(DateTime.parse(expenseItem.expenseDate)), style: const TextStyle(fontSize: 12.0)),
+                        Text('${expenseItem.baseCurrency} ${NumberFormat.currency(symbol: '').format(expenseItem.baseTotal)}', style: const TextStyle(fontSize: 14.0))
                       ],
                     )
                   ],

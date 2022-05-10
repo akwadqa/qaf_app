@@ -45,7 +45,7 @@ void setup() {
   getIt.registerLazySingleton(() => CategoriesCubit(getIt()));
   getIt.registerLazySingleton<UtilitiesRemoteDataSource>(() => UtilitiesRemoteDataSourceImpl(getIt()));
   getIt.registerLazySingleton<UtilitiesRepository>(() => UtilitiesRepositoryImpl(getIt()));
-  getIt.registerFactory(() => UtilitiesCubit(getIt(), getIt()));
+  getIt.registerLazySingleton(() => UtilitiesCubit(getIt(), getIt()));
   getIt.registerLazySingleton<CurrenciesRemoteDataSource>(() => CurrenciesRemoteDataSourceImpl(getIt()));
   getIt.registerLazySingleton<CurrenciesRepository>(() => CurrenciesRepositoryImpl(getIt()));
   getIt.registerFactory(() => CurrenciesCubit(getIt()));
