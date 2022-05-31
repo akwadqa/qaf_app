@@ -20,5 +20,6 @@ void main() {
             BlocProvider(create: (_) => getIt<CategoriesCubit>()),
             BlocProvider(create: (_) => getIt<CurrenciesCubit>()),
           ], child: App())),
-      blocObserver: AppObserver());
+      blocObserver: AppObserver()
+  );
 }

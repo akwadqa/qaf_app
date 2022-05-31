@@ -6,12 +6,12 @@ import 'package:qaf/domain/entities/app_data.dart';
 import 'package:qaf/domain/entities/event.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
-import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
 import 'package:qaf/presentation/router/app_router.gr.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:auto_route/auto_route.dart';
+import '../../../../global/util.dart';
 
 class MyAccountScreen extends StatelessWidget {
   const MyAccountScreen({Key? key}) : super(key: key);
@@ -62,12 +62,12 @@ class MyAccountScreen extends StatelessWidget {
                                         AmountWidget(
                                             text: 'Total Advance',
                                             value:
-                                            '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${state.utilities.totalAdvance}'),
+                                            '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.totalAdvance)}'),
                                         const VerticalDivider(),
                                         AmountWidget(
                                             text: 'Expenses',
                                             value:
-                                            '${state.utilities.baseCurrency} ${state.utilities.totalExpense}'),
+                                            '${state.utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.totalExpense)}'),
                                       ],
                                     ),
                                   ),
@@ -82,7 +82,7 @@ class MyAccountScreen extends StatelessWidget {
                                     child: Column(
                                       children: [
                                         Text(
-                                            '${state.utilities.availableBalance} ${state.utilities.baseCurrency}',
+                                            '${state.utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.availableBalance)}',
                                             style: const TextStyle(
                                                 fontSize: 20.0,
                                                 color: Colors.black,

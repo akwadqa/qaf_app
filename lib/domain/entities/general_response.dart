@@ -6,8 +6,7 @@ class GeneralResponse<T> extends Equatable {
   final String message;
   final T data;
 
-  const GeneralResponse(
-      {required this.statusCode, required this.message, required this.data, required this.error});
+  const GeneralResponse({required this.statusCode, required this.message, required this.data, required this.error});
 
   GeneralResponse copyWith({
     int? statusCode,

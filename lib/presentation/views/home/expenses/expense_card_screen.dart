@@ -88,7 +88,9 @@ class _Body extends StatelessWidget {
                   padding: const EdgeInsets.all(15.0),
                   child: Column(
                     children: [
-                      if(expense != null) Align(alignment: AlignmentDirectional.centerEnd, child: Text(expense!.name!, style: Theme.of(context).textTheme.titleMedium)),
+                      if(expense != null) Align(alignment: AlignmentDirectional.centerEnd, child: RichText(text: TextSpan(text: 'Expense ID: ', style: Theme.of(context).textTheme.titleMedium, children: [
+                        TextSpan(text: expense!.name!, style: Theme.of(context).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.bold))
+                      ]))),
                       if(expense != null) const SizedBox(height: 20.0),
                       Row(
                         children: [

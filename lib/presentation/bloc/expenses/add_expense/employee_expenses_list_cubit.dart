@@ -37,4 +37,15 @@ class EmployeeExpensesListCubit extends Cubit<List<EmployeeExpenses>> {
   }
 
   String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired()]);
+
+  @override
+  Future<void> close() async {
+    for (var controller in _categoryControllers) {
+      controller.dispose();
+    }
+    for (var controller in _amountControllers) {
+      controller.dispose();
+    }
+    super.close();
+  }
 }

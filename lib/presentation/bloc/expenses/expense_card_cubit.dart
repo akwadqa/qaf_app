@@ -147,6 +147,9 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
 
   @override
   Future<void> close() async {
+    _expenseDateController.dispose();
+    _currencyController.dispose();
+    _currencyExchangeController.dispose();
     await getIt.resetLazySingleton<EmployeeExpensesListCubit>();
     return super.close();
   }

@@ -6,6 +6,8 @@ import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:qaf/presentation/views/components/app_rounded_corners.dart';
 
+import '../../../../global/util.dart';
+
 class ExpensesItem extends StatelessWidget {
   const ExpensesItem({Key? key, required this.expenseItem}) : super(key: key);
   final Expense expenseItem;
@@ -27,7 +29,7 @@ class ExpensesItem extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(expenseItem.name!),
-                        Text('${expenseItem.currency.symbol} ${NumberFormat.currency(symbol: '').format(expenseItem.total)}', style: const TextStyle(fontSize: 12.0))
+                        Text('${expenseItem.currency.symbol} ${Util().addCommonToNumber(expenseItem.total)}', style: const TextStyle(fontSize: 12.0))
                       ],
                     ),
                     const SizedBox(height: 5.0),
@@ -39,7 +41,7 @@ class ExpensesItem extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(DateFormat.yMMMMd().format(DateTime.parse(expenseItem.expenseDate)), style: const TextStyle(fontSize: 12.0)),
-                        Text('${expenseItem.baseCurrency} ${NumberFormat.currency(symbol: '').format(expenseItem.baseTotal)}', style: const TextStyle(fontSize: 14.0))
+                        Text('${expenseItem.baseCurrency} ${Util().addCommonToNumber(expenseItem.baseTotal)}', style: const TextStyle(fontSize: 14.0))
                       ],
                     )
                   ],
