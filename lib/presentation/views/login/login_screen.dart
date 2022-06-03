@@ -23,13 +23,12 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
             SvgPicture.asset(AppConstants.lightCurvedStyle, fit: BoxFit.fill),
             SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsets.only(left: 25.0, right: 25.0, top: MediaQuery.of(context).size.height/4, bottom: 25.0),
+                padding: EdgeInsets.only(left: 25.0, right: 25.0, top: MediaQuery.of(context).size.height/6, bottom: 25.0),
                 child: Form(
                   key: context.read<LoginCubit>().formKey,
                   child: Column(
                     children: [
-                      Image.asset(AppConstants.logo, width: 200, height: 100),
-                      const SizedBox(height: 30.0),
+                      Image.asset(AppConstants.logo, height: 300),
                       TextFormField(
                         decoration: const InputDecoration(
                           hintText: 'Email',
@@ -42,9 +41,6 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                       ),
                       const SizedBox(height: 10.0),
                       const PasswordTextField(),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                          child: TextButton(onPressed: (){}, child: const Text('Forgot Password?'))),
                       const SizedBox(height: 20.0),
                       BlocConsumer<LoginCubit, LoginState>(
                         listenWhen: (previousState, currentState) => currentState is LoginLoadSuccess || currentState is LoginAndSelectEventLoadSuccess,

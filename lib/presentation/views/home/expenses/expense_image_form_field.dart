@@ -52,7 +52,7 @@ class ExpenseImageFormField extends FormField<XFile?> {
             SizedBox(
               height: 130.0,
               child: state.value != null ? AppRoundedCorners(
-                  child: Image.file(File(state.value!.path), fit: BoxFit.cover)) : (readOnly ? AppRoundedCorners(child: Image.network(url!, fit: BoxFit.cover)) : Image.asset(AppConstants.attachment, fit: BoxFit.cover)),
+                  child: Image.file(File(state.value!.path), fit: BoxFit.cover)) : (readOnly ? AppRoundedCorners(child: Image.network(url!, fit: BoxFit.cover)) : Image.asset(AppConstants.attachment, fit: BoxFit.contain)),
             ),
             if(!readOnly) const Text('Attach File', style: TextStyle(color: AppColors.blue, fontSize: 12.0)),
             if(state.hasError) Text(state.errorText!, style: TextStyle(color: Theme.of(context).errorColor, fontSize: 12.0))

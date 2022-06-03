@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/domain/entities/app_data.dart';
 import 'package:qaf/domain/entities/event.dart';
 import 'package:qaf/global/app_constants.dart';
@@ -18,175 +17,172 @@ class MyAccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<UtilitiesCubit>(),
-      child: Scaffold(
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            SvgPicture.asset(AppConstants.pinkCurvedStyle, fit: BoxFit.fill),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(height: MediaQuery.of(context).size.height/7),
-                const Text('My Account',
-                    style: TextStyle(
-                        fontSize: 20.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary)),
-                const SizedBox(height: 20.0),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Container(
-                          color: Colors.white,
-                          padding: const EdgeInsets.all(20.0),
-                          child: BlocBuilder<UtilitiesCubit, UtilitiesState>(
-                            builder: (context, state) {
-                              if (state is UtilitiesLoadInProgress) {
-                                return const Center(child: CircularProgressIndicator());
-                              }
-                              if (state is UtilitiesLoadFailure) {
-                                return ErrorViewer(
-                                    errorText: state.error,
-                                    onRetryClicked:
-                                        context.read<UtilitiesCubit>().getUtilities);
-                              }
-                              return Column(
-                                children: [
-                                  IntrinsicHeight(
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        AmountWidget(
-                                            text: 'Total Advance',
-                                            value:
-                                            '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.totalAdvance)}'),
-                                        const VerticalDivider(),
-                                        AmountWidget(
-                                            text: 'Expenses',
-                                            value:
-                                            '${state.utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.totalExpense)}'),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20.0),
-                                  Container(
-                                    width: double.infinity,
-                                    decoration: const BoxDecoration(
-                                        color: AppColors.lightGray,
-                                        borderRadius:
-                                            BorderRadius.all(Radius.circular(5.0))),
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                            '${state.utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.availableBalance)}',
-                                            style: const TextStyle(
-                                                fontSize: 20.0,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.w600)),
-                                        const Text('Remaining Advance',
-                                            style: TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                color: AppColors.gray,
-                                                fontSize: 12.0))
-                                      ],
-                                    ),
-                                  )
-                                ],
-                              );
-                            },
-                          ),
-                        ),
-                        const SizedBox(height: 30.0),
-                        const Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.only(start: 20.0),
-                              child: Text('Settings',
-                                  style: TextStyle(
-                                      color: AppColors.darkGray,
-                                      fontSize: 18.0,
-                                      fontWeight: FontWeight.w600)),
-                            )),
-                        const SizedBox(height: 8.0),
-                        Container(
-                          color: Colors.white,
-                          padding: const EdgeInsets.all(20.0),
-                          child: Column(
-                            children: [
-                              ListTile(
-                                leading: const Icon(Icons.account_circle_outlined),
-                                title: Text(context
-                                    .read<AppDataCubit>()
-                                    .state
-                                    .employee!
-                                    .fullName),
-                                subtitle: Text(context
-                                    .read<AppDataCubit>()
-                                    .state
-                                    .employee!
-                                    .userName),
-                              ),
-                              const Divider(),
-                              BlocConsumer<AppDataCubit, AppData>(
-                                listener: (previousState, currentState){
-                                  if(currentState == const AppData()){
-                                    context.router.replace(const LoginScreen());
-                                  }
-                                },
-                                builder: (context, state) {
-                                  return Column(
+    return Scaffold(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          SvgPicture.asset(AppConstants.pinkCurvedStyle, fit: BoxFit.fill),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(height: MediaQuery.of(context).size.height/7),
+              const Text('My Account',
+                  style: TextStyle(
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary)),
+              const SizedBox(height: 20.0),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Container(
+                        color: Colors.white,
+                        padding: const EdgeInsets.all(20.0),
+                        child: BlocBuilder<UtilitiesCubit, UtilitiesState>(
+                          builder: (context, state) {
+                            if (state is UtilitiesLoadInProgress) {
+                              return const Center(child: CircularProgressIndicator());
+                            }
+                            if (state is UtilitiesLoadFailure) {
+                              return ErrorViewer(
+                                  errorText: state.error,
+                                  onRetryClicked:
+                                      context.read<UtilitiesCubit>().getUtilities);
+                            }
+                            return Column(
+                              children: [
+                                IntrinsicHeight(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                     children: [
-                                      ListTile(
-                                        leading: const Icon(Icons.edit_note),
-                                        title:
-                                            const Text('Event'),
-                                        subtitle: Text(state.event!.eventId),
-                                        trailing:
-                                            const Icon(Icons.keyboard_arrow_down_sharp),
-                                        onTap: () async {
-                                          Event? event = await showModalBottomSheet(
-                                              context: context,
-                                              builder: (context) =>
-                                                  const EventsCustomScrollView());
-                                          if (event != null) {
-                                            await context
-                                                .read<AppDataCubit>()
-                                                .updateEvent(event);
-                                          }
-                                        },
-                                      ),
-                                      const Divider(),
-                                      ListTile(
-                                        leading: const Icon(
-                                            Icons.currency_exchange_outlined),
-                                        title: const Text('Currency'),
-                                        subtitle: Text(state.event!.currency),
-                                      ),
+                                      AmountWidget(
+                                          text: 'Total Advance',
+                                          value:
+                                          '${(state as UtilitiesLoadSuccess).utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.totalAdvance)}'),
+                                      const VerticalDivider(),
+                                      AmountWidget(
+                                          text: 'Expenses',
+                                          value:
+                                          '${state.utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.totalExpense)}'),
                                     ],
-                                  );
-                                },
-                              ),
-                              const Divider(),
-                              ListTile(
-                                leading: const Icon(Icons.exit_to_app_rounded),
-                                title: const Text('Logout'),
-                                onTap: context.read<AppDataCubit>().logout,
-                              ),
-                            ],
-                          ),
+                                  ),
+                                ),
+                                const SizedBox(height: 20.0),
+                                Container(
+                                  width: double.infinity,
+                                  decoration: const BoxDecoration(
+                                      color: AppColors.lightGray,
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(5.0))),
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                          '${state.utilities.baseCurrency} ${Util().addCommonToNumber(state.utilities.availableBalance)}',
+                                          style: const TextStyle(
+                                              fontSize: 20.0,
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.w600)),
+                                      const Text('Remaining Advance',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.gray,
+                                              fontSize: 12.0))
+                                    ],
+                                  ),
+                                )
+                              ],
+                            );
+                          },
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 30.0),
+                      const Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Padding(
+                            padding: EdgeInsetsDirectional.only(start: 20.0),
+                            child: Text('Settings',
+                                style: TextStyle(
+                                    color: AppColors.darkGray,
+                                    fontSize: 18.0,
+                                    fontWeight: FontWeight.w600)),
+                          )),
+                      const SizedBox(height: 8.0),
+                      Container(
+                        color: Colors.white,
+                        padding: const EdgeInsets.all(20.0),
+                        child: Column(
+                          children: [
+                            ListTile(
+                              leading: const Icon(Icons.account_circle_outlined),
+                              title: Text(context
+                                  .read<AppDataCubit>()
+                                  .state
+                                  .employee!
+                                  .fullName),
+                              subtitle: Text(context
+                                  .read<AppDataCubit>()
+                                  .state
+                                  .employee!
+                                  .userName),
+                            ),
+                            const Divider(),
+                            BlocConsumer<AppDataCubit, AppData>(
+                              listener: (previousState, currentState){
+                                if(currentState == const AppData()){
+                                  context.router.replace(const LoginScreen());
+                                }
+                              },
+                              builder: (context, state) {
+                                return Column(
+                                  children: [
+                                    ListTile(
+                                      leading: const Icon(Icons.edit_note),
+                                      title:
+                                          const Text('Event'),
+                                      subtitle: Text(state.event!.eventId),
+                                      trailing:
+                                          const Icon(Icons.keyboard_arrow_down_sharp),
+                                      onTap: () async {
+                                        Event? event = await showModalBottomSheet(
+                                            context: context,
+                                            builder: (context) =>
+                                                const EventsCustomScrollView());
+                                        if (event != null) {
+                                          await context
+                                              .read<AppDataCubit>()
+                                              .updateEvent(event);
+                                        }
+                                      },
+                                    ),
+                                    const Divider(),
+                                    ListTile(
+                                      leading: const Icon(
+                                          Icons.currency_exchange_outlined),
+                                      title: const Text('Currency'),
+                                      subtitle: Text(state.event!.currency),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                            const Divider(),
+                            ListTile(
+                              leading: const Icon(Icons.exit_to_app_rounded),
+                              title: const Text('Logout'),
+                              onTap: context.read<AppDataCubit>().logout,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            )
-          ],
-        ),
+              ),
+            ],
+          )
+        ],
       ),
     );
   }

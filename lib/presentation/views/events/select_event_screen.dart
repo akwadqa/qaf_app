@@ -15,12 +15,12 @@ class SelectEventScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Event? event;
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(flex: 2, child: SvgPicture.asset(AppConstants.buildings)),
-          BlocBuilder<AppDataCubit, AppData>(
-            builder: (context, state) {
-              return Column(
+      body: BlocBuilder<AppDataCubit, AppData>(
+        builder: (context, state) {
+          return Column(
+            children: [
+              Expanded(flex: 2, child: SvgPicture.asset(AppConstants.buildings)),
+              Column(
                 children: [
                   ListTile(
                     title: const Text('Select Event'),
@@ -46,25 +46,23 @@ class SelectEventScreen extends StatelessWidget {
                     subtitle: state.event != null ? Text(state.event!.country) : null,
                   ),
                 ],
-              );
-            },
-          ),
-          Expanded(
-              child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              ElevatedButton(
-                  onPressed: () async {
-                    if (event != null) {
-                      await context.read<AppDataCubit>().saveEvent(event!);
-                    }
-                    context.replaceRoute(const HomeScreen());
-                  },
-                  child: const Text('Save')),
-              const SizedBox(height: 40.0),
+              ),
+              Expanded(
+                  child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  ElevatedButton(
+                      onPressed: state.event != null ? () async {
+                        await context.read<AppDataCubit>().saveEvent(event!);
+                        context.replaceRoute(const HomeScreen());
+                      } : null,
+                      child: const Text('Save')),
+                  const SizedBox(height: 40.0),
+                ],
+              ))
             ],
-          ))
-        ],
+          );
+        }
       ),
     );
   }

@@ -50,5 +50,5 @@ void setup() {
   getIt.registerLazySingleton<CurrenciesRepository>(() => CurrenciesRepositoryImpl(getIt()));
   getIt.registerFactory(() => CurrenciesCubit(getIt()));
   getIt.registerLazySingleton(() => EmployeeExpensesListCubit());
-  getIt.registerFactoryParam<ExpenseCardCubit, String?, void>((id, _) => ExpenseCardCubit(getIt(), getIt(), getIt(), id, getIt()));
+  getIt.registerFactoryParam<ExpenseCardCubit, String?, void>((id, _) => ExpenseCardCubit(getIt(), getIt(), getIt(), id, getIt(), getIt()));
 }

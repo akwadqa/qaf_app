@@ -12,6 +12,7 @@ import 'package:qaf/domain/repositories/expenses_repository.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
+import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:queen_validators/queen_validators.dart';
 import 'package:qaf/global/extensions.dart';
@@ -20,7 +21,7 @@ import 'package:intl/intl.dart' as intl;
 part 'expense_card_state.dart';
 
 class ExpenseCardCubit extends Cubit<ExpenseCardState> {
-  ExpenseCardCubit(this._appDataCubit, this._expensesRepository, this._employeeExpensesListCubit, this._id, this._expensesCubit) : super(ExpenseCardInitial()){
+  ExpenseCardCubit(this._appDataCubit, this._expensesRepository, this._employeeExpensesListCubit, this._id, this._expensesCubit, this._utilitiesCubit) : super(ExpenseCardInitial()){
     initial();
   }
 
@@ -29,6 +30,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
   final EmployeeExpensesListCubit _employeeExpensesListCubit;
   final String? _id;
   final ExpensesCubit _expensesCubit;
+  final UtilitiesCubit _utilitiesCubit;
 
   Future<void> initial() async {
     if(_id != null){
@@ -67,7 +69,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
 
   String? Function(XFile?)? imageValidator(BuildContext context) => (XFile? image){
     if(image == null){
-      return ;
+      return 'required';
     }
   };
 
@@ -118,6 +120,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
         final GeneralResponse<Expense> response = await _expensesRepository.postExpense(expense, _appDataCubit.state.event!.country);
         if(response.error != true){
           await uploadImage(response.data.copyWith(image: base64Encode(await _image!.readAsBytes())));
+          _utilitiesCubit.getUtilities();
         }
         else{
           emit(ExpenseCardLoadFailure(response.message));

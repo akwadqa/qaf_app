@@ -7,6 +7,7 @@ import 'package:qaf/presentation/bloc/app_observer.dart';
 import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
 import 'package:qaf/presentation/bloc/events/events_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/categories/categories_cubit.dart';
+import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
 import 'package:qaf/presentation/views/app.dart';
 
 void main() {

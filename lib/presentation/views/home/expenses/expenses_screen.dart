@@ -24,12 +24,15 @@ class ExpensesScreen extends StatelessWidget {
           children: [
             Center(child: BlocBuilder<AppDataCubit, AppData>(
               builder: (context, state) {
-                return Text(
-                    'Event: ${state.event!.eventId}',
-                    style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.w600));
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Text(
+                      'Event: ${state.event!.eventId}',
+                      style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.w600)),
+                );
               },
             )),
             const SizedBox(height: 20),

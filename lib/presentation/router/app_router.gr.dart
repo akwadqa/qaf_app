@@ -28,7 +28,8 @@ class AppRouter extends _i7.RootStackRouter {
   final Map<String, _i7.PageFactory> pagesMap = {
     LoginScreen.name: (routeData) {
       return _i7.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i1.LoginScreen());
+          routeData: routeData,
+          child: _i7.WrappedRoute(child: const _i1.LoginScreen()));
     },
     SelectEventScreen.name: (routeData) {
       return _i7.MaterialPageX<dynamic>(
@@ -36,14 +37,16 @@ class AppRouter extends _i7.RootStackRouter {
     },
     HomeScreen.name: (routeData) {
       return _i7.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i3.HomeScreen());
+          routeData: routeData,
+          child: _i7.WrappedRoute(child: const _i3.HomeScreen()));
     },
     ExpenseCardScreen.name: (routeData) {
       final args = routeData.argsAs<ExpenseCardScreenArgs>(
           orElse: () => const ExpenseCardScreenArgs());
       return _i7.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i4.ExpenseCardScreen(key: args.key, id: args.id));
+          child: _i7.WrappedRoute(
+              child: _i4.ExpenseCardScreen(key: args.key, id: args.id)));
     },
     ExpensesScreen.name: (routeData) {
       return _i7.MaterialPageX<dynamic>(

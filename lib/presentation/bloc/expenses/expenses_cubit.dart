@@ -15,7 +15,7 @@ class ExpensesCubit extends Cubit<ExpensesState> {
     final ExpensesRepository _expensesRepository;
     final AppDataCubit _appDataCubit;
 
-    late List<Expense> _expenses;
+    List<Expense> _expenses = [];
 
     Future<void> getExpenses([String? category]) async{
       emit(ExpensesLoadInProgress());

@@ -145,7 +145,8 @@ class _Body extends StatelessWidget {
                         controller: context.read<ExpenseCardCubit>().currencyExchangeController,
                         label:
                         'Currency Exchange',
-                        readOnly: true,
+                        readOnly: expense != null,
+                        keyboardType: TextInputType.number,
                         validator: context.read<ExpenseCardCubit>().validator(context),
                       ),
                     ],
