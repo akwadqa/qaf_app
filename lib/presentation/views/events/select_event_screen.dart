@@ -11,59 +11,69 @@ import 'package:qaf/presentation/views/components/components.dart';
 
 class SelectEventScreen extends StatelessWidget {
   const SelectEventScreen({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     Event? event;
     return Scaffold(
-      body: BlocBuilder<AppDataCubit, AppData>(
-        builder: (context, state) {
-          return Column(
-            children: [
-              Expanded(flex: 2, child: SvgPicture.asset(AppConstants.buildings)),
-              Column(
-                children: [
-                  ListTile(
-                    title: const Text('Select Event'),
-                    subtitle: state.event != null ? Text(state.event!.eventId) : null,
-                    trailing: const Icon(Icons.arrow_forward_ios),
-                    onTap: () async {
-                      event = await showModalBottomSheet(
-                          context: context,
-                          builder: (context) => const EventsCustomScrollView());
-                      if (event != null) {
-                        context.read<AppDataCubit>().setEvent(event!);
-                      }
-                    },
-                  ),
-                  const Divider(),
-                  ListTile(
-                    title: const Text('Currency'),
-                    subtitle: state.event != null ? Text(state.event!.currency) : null,
-                  ),
-                  const Divider(),
-                  ListTile(
-                    title: const Text('Country'),
-                    subtitle: state.event != null ? Text(state.event!.country) : null,
-                  ),
-                ],
-              ),
-              Expanded(
-                  child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  ElevatedButton(
-                      onPressed: state.event != null ? () async {
-                        await context.read<AppDataCubit>().saveEvent(event!);
-                        context.replaceRoute(const HomeScreen());
-                      } : null,
-                      child: const Text('Save')),
-                  const SizedBox(height: 40.0),
-                ],
-              ))
-            ],
-          );
-        }
-      ),
+      body: BlocBuilder<AppDataCubit, AppData>(builder: (context, state) {
+        return Column(
+          children: [
+            Expanded(flex: 2, child: SvgPicture.asset(AppConstants.buildings)),
+            Column(
+              children: [
+                ListTile(
+                  title: const Text('Select Event'),
+                  subtitle:
+                      state.event != null ? Text(state.event!.eventId) : null,
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  onTap: () async {
+                    setEvent(Event event) =>
+                        context.read<AppDataCubit>().setEvent(event);
+                    event = await showModalBottomSheet(
+                        context: context,
+                        builder: (context) => const EventsCustomScrollView());
+                    if (event != null) {
+                      setEvent(event!);
+                    }
+                  },
+                ),
+                const Divider(),
+                ListTile(
+                  title: const Text('Currency'),
+                  subtitle:
+                      state.event != null ? Text(state.event!.currency) : null,
+                ),
+                const Divider(),
+                ListTile(
+                  title: const Text('Country'),
+                  subtitle:
+                      state.event != null ? Text(state.event!.country) : null,
+                ),
+              ],
+            ),
+            Expanded(
+                child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                ElevatedButton(
+                    onPressed: state.event != null
+                        ? () async {
+                            final replaceRoute =
+                                context.replaceRoute(const HomeScreen());
+                            await context
+                                .read<AppDataCubit>()
+                                .saveEvent(event!);
+                            replaceRoute;
+                          }
+                        : null,
+                    child: const Text('Save')),
+                const SizedBox(height: 40.0),
+              ],
+            ))
+          ],
+        );
+      }),
     );
   }
 }

@@ -64,8 +64,8 @@ class ExpenseImageFormField extends FormField<XFile?> {
 
 
   static Future<void> _pickImage(ImageSource imageSource, void Function(XFile?) onImageSelected) async {
-    final ImagePicker _picker = ImagePicker();
-    final XFile? image = await _picker.pickImage(source: imageSource);
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: imageSource);
     if(image != null){
       onImageSelected(image);
     }

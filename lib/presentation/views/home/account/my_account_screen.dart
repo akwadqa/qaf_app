@@ -145,14 +145,15 @@ class MyAccountScreen extends StatelessWidget {
                                       trailing:
                                           const Icon(Icons.keyboard_arrow_down_sharp),
                                       onTap: () async {
+                                        updateEvent(Event event) async => await context
+                                            .read<AppDataCubit>()
+                                            .updateEvent(event);
                                         Event? event = await showModalBottomSheet(
                                             context: context,
                                             builder: (context) =>
                                                 const EventsCustomScrollView());
                                         if (event != null) {
-                                          await context
-                                              .read<AppDataCubit>()
-                                              .updateEvent(event);
+                                          await updateEvent(event);
                                         }
                                       },
                                     ),

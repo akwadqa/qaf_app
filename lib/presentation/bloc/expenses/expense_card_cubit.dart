@@ -71,6 +71,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
     if(image == null){
       return 'required';
     }
+    return null;
   };
 
   void onSavedImage(XFile? value) => _image = value;
