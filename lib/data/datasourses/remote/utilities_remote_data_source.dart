@@ -4,6 +4,7 @@ import 'package:qaf/global/end_points.dart';
 
 abstract class UtilitiesRemoteDataSource{
   Future<Response> getUtilities(String event);
+  Future<Response> getVersionData();
 }
 
 class UtilitiesRemoteDataSourceImpl implements UtilitiesRemoteDataSource{
@@ -15,4 +16,8 @@ class UtilitiesRemoteDataSourceImpl implements UtilitiesRemoteDataSource{
   @override
   Future<Response> getUtilities(String event) async =>
       await _dioHelper.dio.get(EndPoints.getUtilities, queryParameters: {'event' : event});
+
+  @override
+  Future<Response> getVersionData() async =>
+      await _dioHelper.dio.get(EndPoints.getVersionData);
 }

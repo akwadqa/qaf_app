@@ -16,10 +16,6 @@ class LoginLoadSuccess extends LoginState {
   @override
   List<Object> get props => [];
 }
-class LoginAndSelectEventLoadSuccess extends LoginState {
-  @override
-  List<Object> get props => [];
-}
 class LoginLoadFailure extends LoginState {
   final String error;
 

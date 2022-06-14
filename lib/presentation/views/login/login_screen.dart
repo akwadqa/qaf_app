@@ -43,12 +43,9 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                       const PasswordTextField(),
                       const SizedBox(height: 20.0),
                       BlocConsumer<LoginCubit, LoginState>(
-                        listenWhen: (previousState, currentState) => currentState is LoginLoadSuccess || currentState is LoginAndSelectEventLoadSuccess,
+                        listenWhen: (previousState, currentState) => currentState is LoginLoadSuccess,
                         listener: (context, state) {
-                          if(state is LoginAndSelectEventLoadSuccess){
-                            context.replaceRoute(const HomeScreen());
-                          }
-                          else{
+                          if(state is LoginLoadSuccess){
                             context.replaceRoute(const SelectEventScreen());
                           }
                         },

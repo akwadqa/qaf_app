@@ -23,6 +23,7 @@ import 'package:qaf/presentation/bloc/expenses/expense_card_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/categories/categories_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
+import 'package:qaf/presentation/bloc/utilities/initial_app/initial_app_cubit.dart';
 import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
 import 'presentation/bloc/login/login_cubit.dart';
 
@@ -51,4 +52,5 @@ void setup() {
   getIt.registerFactory(() => CurrenciesCubit(getIt()));
   getIt.registerLazySingleton(() => EmployeeExpensesListCubit());
   getIt.registerFactoryParam<ExpenseCardCubit, String?, void>((id, _) => ExpenseCardCubit(getIt(), getIt(), getIt(), id, getIt(), getIt()));
+  getIt.registerFactory(() => InitialAppCubit(getIt(), getIt()));
 }

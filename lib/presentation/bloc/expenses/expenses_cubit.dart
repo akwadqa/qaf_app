@@ -38,7 +38,7 @@ class ExpensesCubit extends Cubit<ExpensesState> {
       }
     }
 
-    void addExpense(Expense expense){
-      emit(ExpensesLoadSuccess([expense, ..._expenses]));
-    }
+    // void addExpense(Expense expense){
+    //   emit(ExpensesLoadSuccess([expense, ..._expenses]));
+    // }
 }

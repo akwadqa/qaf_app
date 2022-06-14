@@ -139,7 +139,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
       if(response.error != true){
         Expense newExpense = expense.copyWith(image: response.data);
         emit(ExpenseCardLoadSuccess(newExpense));
-        _expensesCubit.addExpense(newExpense);
+        _expensesCubit.getExpenses();
       }
       else{
         emit(ExpenseCardUploadImageFailure(response.message, expense));

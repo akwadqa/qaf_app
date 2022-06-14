@@ -8,4 +8,5 @@ abstract class EndPoints{
   static const String getUtilities = '.utilities';
   static const String getCurrencies = '.currency_list';
   static const String uploadImage = '/run_custom_method';
+  static const String getVersionData = '.app_version';
 }

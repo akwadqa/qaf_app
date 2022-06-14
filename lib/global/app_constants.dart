@@ -27,5 +27,4 @@ abstract class AppConstants{
 
   ///Fonts families
   static const String sFProText = 'SF Pro Text';
-  static const String fFShamelFamily = 'FF Shamel Family Sans One Book';
 }

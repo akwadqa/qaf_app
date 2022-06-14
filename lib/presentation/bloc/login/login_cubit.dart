@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:qaf/domain/entities/employee.dart';
 import 'package:qaf/domain/repositories/employees_repository.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
@@ -11,20 +10,7 @@ import 'package:queen_validators/queen_validators.dart';
 part 'login_state.dart';
 
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit(this._employeesRepository, this._appDataCubit) : super(LoginInitial()){
-    _initial();
-  }
-
-  Future<void> _initial() async {
-    await _appDataCubit.initial();
-    FlutterNativeSplash.remove();
-    if(_appDataCubit.state.employee != null && _appDataCubit.state.event != null){
-      emit(LoginAndSelectEventLoadSuccess());
-    }
-    else if(_appDataCubit.state.employee != null){
-      emit(LoginLoadSuccess());
-    }
-  }
+  LoginCubit(this._employeesRepository, this._appDataCubit) : super(LoginInitial());
 
   final EmployeesRepository _employeesRepository;
 
