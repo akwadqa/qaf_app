@@ -170,6 +170,12 @@ class MyAccountScreen extends StatelessWidget {
                             ),
                             const Divider(),
                             ListTile(
+                              leading: const Icon(Icons.no_accounts),
+                              title: const Text('Delete My Account'),
+                              onTap: () => _showDeleteConfirmationDialog(context),
+                            ),
+                            const Divider(),
+                            ListTile(
                               leading: const Icon(Icons.exit_to_app_rounded),
                               title: const Text('Logout'),
                               onTap: context.read<AppDataCubit>().logout,
@@ -186,6 +192,21 @@ class MyAccountScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void _showDeleteConfirmationDialog(BuildContext context){
+    showDialog(context: context, builder: (context){
+      return AlertDialog(
+        title: const Text('Are you sure?'),
+        actions: [
+          TextButton(onPressed: (){
+            context.popRoute();
+            context.read<AppDataCubit>().logout();
+          }, child: const Text('Yes', style: TextStyle(fontWeight: FontWeight.bold))),
+          TextButton(onPressed: context.popRoute, child: const Text('No', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)))
+        ],
+      );
+    });
   }
 }
 
