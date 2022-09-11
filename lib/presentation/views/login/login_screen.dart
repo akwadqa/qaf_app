@@ -1,13 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qaf/dependency_injection.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/bloc/login/login_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 import 'package:qaf/presentation/router/app_router.gr.dart';
-import 'package:qaf/presentation/views/login/password_text_field.dart';
 
 class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
   const LoginScreen({Key? key}) : super(key: key);
@@ -20,7 +18,7 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            SvgPicture.asset(AppConstants.lightCurvedStyle, fit: BoxFit.fill),
+            const LightCurvedImage(),
             SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.only(left: 25.0, right: 25.0, top: MediaQuery.of(context).size.height/6, bottom: 25.0),
@@ -40,7 +38,10 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                         textInputAction: TextInputAction.next,
                       ),
                       const SizedBox(height: 10.0),
-                      const PasswordTextField(),
+                      PasswordTextField(
+                        validator: context.read<LoginCubit>().validator(context),
+                        onSaved: context.read<LoginCubit>().onSavedPassword,
+                      ),
                       const SizedBox(height: 20.0),
                       BlocConsumer<LoginCubit, LoginState>(
                         listenWhen: (previousState, currentState) => currentState is LoginLoadSuccess,
@@ -60,7 +61,9 @@ class LoginScreen extends StatelessWidget implements AutoRouteWrapper {
                             return ElevatedButton(onPressed: context.read<LoginCubit>().login, child: const Text('Login'));
                           }
                         }
-                      )
+                      ),
+                      const SizedBox(height: 30.0),
+                      TextButton(onPressed: () => context.pushRoute(const RegistrationScreen()), child: const Text('Don\'t have an account? Register now!'))
                     ],
                   ),
                 ),

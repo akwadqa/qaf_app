@@ -18,14 +18,14 @@ class LoginCubit extends Cubit<LoginState> {
 
   final GlobalKey<FormState> _formKey = GlobalKey();
 
-  String? _username;
+  String? _email;
   String? _password;
 
   GlobalKey get formKey => _formKey;
 
   String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired()]);
 
-  void onSavedEmail(value) => _username = value;
+  void onSavedEmail(value) => _email = value;
 
   void onSavedPassword(value) => _password = value;
 
@@ -34,7 +34,7 @@ class LoginCubit extends Cubit<LoginState> {
       _formKey.currentState!.save();
       emit(LoginLoadInProgress());
       try {
-        final Employee employee = await _employeesRepository.login(_username!, _password!);
+        final Employee employee = await _employeesRepository.login(_email!, _password!);
         await _appDataCubit.saveEmployee(employee);
         emit(LoginLoadSuccess());
       } catch (error) {

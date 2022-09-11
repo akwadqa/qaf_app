@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qaf/presentation/bloc/login/login_cubit.dart';
 
 class PasswordTextField extends StatefulWidget {
-  const PasswordTextField({Key? key}) : super(key: key);
+  const PasswordTextField({Key? key, this.validator, this.onSaved}) : super(key: key);
+  final String? Function(String?)? validator;
+  final void Function(String?)? onSaved;
 
   @override
   State<PasswordTextField> createState() => _PasswordTextFieldState();
@@ -19,8 +21,8 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
           hintText: 'Password',
           suffixIcon: IconButton(onPressed: () => setState(() => _obscureText = !_obscureText), icon: const Icon(Icons.lock_open_outlined)),
       ),
-      validator: context.read<LoginCubit>().validator(context),
-      onSaved: context.read<LoginCubit>().onSavedPassword,
+      validator: widget.validator,
+      onSaved: widget.onSaved,
       keyboardType: TextInputType.visiblePassword,
       textInputAction: TextInputAction.done,
     );

@@ -27,4 +27,7 @@ abstract class AppConstants{
 
   ///Fonts families
   static const String sFProText = 'SF Pro Text';
+
+  ///Messages
+  static const String successRegistrationMessage = 'You request has been submitted. It is pending activation. Contact QAF to activate.';
 }
