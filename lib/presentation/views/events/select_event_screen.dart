@@ -6,17 +6,23 @@ import 'package:qaf/domain/entities/app_data.dart';
 import 'package:qaf/domain/entities/event.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
-import 'package:qaf/presentation/router/app_router.gr.dart';
+import 'package:qaf/presentation/router/app_router.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 
+@RoutePage()
 class SelectEventScreen extends StatelessWidget {
-  const SelectEventScreen({Key? key}) : super(key: key);
+  const SelectEventScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     Event? event;
     return Scaffold(
-      body: BlocBuilder<AppDataCubit, AppData>(builder: (context, state) {
+      body: BlocConsumer<AppDataCubit, AppData>(
+          listener: (previousState, currentState) {
+        if (currentState == const AppData()) {
+          context.router.replace(const LoginRoute());
+        }
+      }, builder: (context, state) {
         return Column(
           children: [
             Expanded(flex: 2, child: SvgPicture.asset(AppConstants.buildings)),
@@ -50,6 +56,11 @@ class SelectEventScreen extends StatelessWidget {
                   subtitle:
                       state.event != null ? Text(state.event!.country) : null,
                 ),
+                const Divider(),
+                ListTile(
+                  title: const Text('Logout'),
+                  onTap: context.read<AppDataCubit>().logout,
+                ),
               ],
             ),
             Expanded(
@@ -60,7 +71,7 @@ class SelectEventScreen extends StatelessWidget {
                     onPressed: state.event != null
                         ? () async {
                             final replaceRoute =
-                                context.replaceRoute(const HomeScreen());
+                                context.replaceRoute(const HomeRoute());
                             await context
                                 .read<AppDataCubit>()
                                 .saveEvent(event!);

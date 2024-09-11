@@ -4,10 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
 import 'package:qaf/presentation/views/components/components.dart';
 
-
-
 class CurrenciesCustomScrollView extends StatelessWidget {
-  const CurrenciesCustomScrollView({Key? key}) : super(key: key);
+  const CurrenciesCustomScrollView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,47 +15,33 @@ class CurrenciesCustomScrollView extends StatelessWidget {
         builder: (context, state) {
           if (state is CurrenciesLoadInProgress) {
             return const SliverToBoxAdapter(
-                child: Center(
-                    child:
-                    CircularProgressIndicator()));
+                child: Center(child: CircularProgressIndicator()));
           }
           if (state is CurrenciesLoadFailure) {
             return SliverToBoxAdapter(
                 child: ErrorViewer(
                     errorText: state.error,
-                    onRetryClicked: context
-                        .read<CurrenciesCubit>()
-                        .getCurrencies));
+                    onRetryClicked:
+                        context.read<CurrenciesCubit>().getCurrencies));
           }
           if (state is CurrenciesLoadEmpty) {
-            return const SliverToBoxAdapter(
-                child: NoElementsWidget());
+            return const SliverToBoxAdapter(child: NoElementsWidget());
           }
           return SliverList(
             delegate: SliverChildBuilderDelegate(
-                    (context, index) => Column(
-                  children: [
-                    ListTile(
-                      title: Text((state
-                      as CurrenciesLoadSuccess)
-                          .currencies[index]
-                          .currencyId),
-                      subtitle: Text(state
-                          .currencies[index]
-                          .symbol!),
-                      onTap: () =>
-                          context.popRoute(state
-                              .currencies[index]),
+                (context, index) => Column(
+                      children: [
+                        ListTile(
+                          title: Text((state).currencies[index].currencyId),
+                          subtitle: Text(state.currencies[index].symbol!),
+                          onTap: () =>
+                              context.maybePop(state.currencies[index]),
+                        ),
+                        if (index != state.currencies.length - 1)
+                          const Divider(),
+                      ],
                     ),
-                    if (index !=
-                        state.currencies.length - 1)
-                      const Divider(),
-                  ],
-                ),
-                childCount:
-                (state as CurrenciesLoadSuccess)
-                    .currencies
-                    .length),
+                childCount: (state as CurrenciesLoadSuccess).currencies.length),
           );
         },
       ),

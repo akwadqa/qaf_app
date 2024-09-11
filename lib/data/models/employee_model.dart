@@ -1,24 +1,15 @@
 import 'package:qaf/data/models/key_details_model.dart';
 import 'package:qaf/domain/entities/employee.dart';
 
-class EmployeeModel extends Employee{
-  const EmployeeModel({
-    required final String message,
-    required final String homePage,
-    required final String fullName,
-    required final String userName,
-    required final String employeeId,
-    required final String employeeName,
-    required final KeyDetailsModel keyDetails
-  }) : super(
-      message: message,
-      homePage: homePage,
-      fullName: fullName,
-      userName: userName,
-      employeeId: employeeId,
-    employeeName: employeeName,
-    keyDetails: keyDetails
-  );
+class EmployeeModel extends Employee {
+  const EmployeeModel(
+      {required super.message,
+      required super.homePage,
+      required super.fullName,
+      required super.userName,
+      required super.employeeId,
+      required super.employeeName,
+      required KeyDetailsModel super.keyDetails});
 
   factory EmployeeModel.fromJson(dynamic json) {
     return EmployeeModel(
@@ -28,8 +19,7 @@ class EmployeeModel extends Employee{
         userName: json['user_name'],
         employeeId: json['employee_id'],
         employeeName: json['employee_name'],
-      keyDetails: KeyDetailsModel.fromJson(json['key_details'])
-    );
+        keyDetails: KeyDetailsModel.fromJson(json['key_details']));
   }
 
   Map<String, dynamic> toJson() {

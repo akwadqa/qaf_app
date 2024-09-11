@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class GeneralResponse<T> extends Equatable {
   final int statusCode;
-  final bool? error;
+  final dynamic error;
   final String message;
   final T data;
 

@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../global/app_constants.dart';
 
 class LightCurvedImage extends StatelessWidget {
-  const LightCurvedImage({Key? key}) : super(key: key);
+  const LightCurvedImage({super.key});
 
   @override
   Widget build(BuildContext context) {

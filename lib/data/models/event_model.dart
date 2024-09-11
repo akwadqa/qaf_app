@@ -2,29 +2,22 @@ import 'package:qaf/domain/entities/event.dart';
 
 class EventModel extends Event {
   const EventModel({
-    required final String eventId,
-    required final String subject,
-    required final String status,
-    required final String country,
-    required final String currency,
-    required final double currencyExchange,
-  }) : super(
-    eventId: eventId,
-    subject: subject,
-    status: status,
-    country: country,
-    currency: currency,
-    currencyExchange: currencyExchange
-  );
+    required super.eventId,
+    required super.subject,
+    required super.status,
+    required super.country,
+    required super.currency,
+    required super.currencyExchange,
+  });
 
   factory EventModel.fromJson(dynamic json) {
     return EventModel(
-        eventId: json['event_id'],
-        subject: json['subject'],
-        status: json['status'],
-    country: json['country'],
-    currency: json['currency'],
-    currencyExchange: json['currency_exchange'],
+      eventId: json['event_id'],
+      subject: json['subject'],
+      status: json['status'],
+      country: json['country'],
+      currency: json['currency'],
+      currencyExchange: json['currency_exchange'],
     );
   }
 
@@ -38,5 +31,4 @@ class EventModel extends Event {
     map['currency_exchange'] = currencyExchange;
     return map;
   }
-
 }

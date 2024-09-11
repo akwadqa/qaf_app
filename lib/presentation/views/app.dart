@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qaf/global/app_constants.dart';
-import 'package:qaf/presentation/router/app_router.gr.dart';
 import 'package:qaf/presentation/theme/app_theme.dart';
 
+import '../router/app_router.dart';
+
 class App extends StatelessWidget {
-  App({Key? key}) : super(key: key);
+  App({super.key});
 
   final _appRouter = AppRouter();
 

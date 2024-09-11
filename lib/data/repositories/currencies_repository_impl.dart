@@ -13,8 +13,8 @@ class CurrenciesRepositoryImpl implements CurrenciesRepository{
   CurrenciesRepositoryImpl(this._currenciesRemoteDataSource);
 
   @override
-  Future<GeneralResponse<List<Currency>>> getCurrencies() async {
-    Response response = await _currenciesRemoteDataSource.getCurrencies();
+  Future<GeneralResponse<List<Currency>>> getCurrencies(String event) async {
+    Response response = await _currenciesRemoteDataSource.getCurrencies(event);
     GeneralResponse<List<Currency>> generalResponse = GeneralResponseModel.fromJson(response.data, (data) => (data as List).map((e) => CurrencyModel.fromJson(e)).toList());
     return generalResponse;
   }

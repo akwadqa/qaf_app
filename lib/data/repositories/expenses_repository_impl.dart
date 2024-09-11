@@ -32,9 +32,9 @@ class ExpensesRepositoryImpl implements ExpensesRepository{
   }
 
   @override
-  Future<GeneralResponse<Expense>> postExpense(Expense expense, String country) async{
+  Future<GeneralResponse<Expense?>> postExpense(Expense expense, String country) async{
     Response response = await _expenseRemoteDataSource.postExpense(ExpenseModel(eventId: expense.eventId, expenseDate: expense.expenseDate, currency: CurrencyModel(currencyId: expense.currency.currencyId), currencyExchange: expense.currencyExchange, description: expense.description, image: expense.image, employeeExpenses: List<EmployeeExpensesModel>.generate(expense.employeeExpenses.length, (index) => EmployeeExpensesModel(amount: expense.employeeExpenses[index].amount!, employeeExpenseType: expense.employeeExpenses[index].employeeExpenseType!))), country);
-    GeneralResponse<Expense> generalResponse = GeneralResponseModel.fromJson(response.data, (data) => ExpenseModel.fromJson(data));
+    GeneralResponse<Expense?> generalResponse = GeneralResponseModel.fromJson(response.data, (data) => data != null && data.isNotEmpty ? ExpenseModel.fromJson(data) : null);
     return generalResponse;
   }
 
@@ -46,9 +46,8 @@ class ExpensesRepositoryImpl implements ExpensesRepository{
   }
 
   @override
-  Future<GeneralResponse<String>> uploadImage(String fileName, String fileData, String docName) async {
+  Future<String> uploadImage(String fileName, String fileData, String docName) async {
     Response response = await _expenseRemoteDataSource.uploadImage(fileName, fileData, docName);
-    GeneralResponse<String> generalResponse = GeneralResponseModel.fromJson(response.data, (data) => '${AppConstants.hostUrl}${data['file_url']}');
-    return generalResponse;
+    return '${AppConstants.hostUrl}${response.data['message']['file_url']}';
   }
 }

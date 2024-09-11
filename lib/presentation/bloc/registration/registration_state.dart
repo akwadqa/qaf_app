@@ -8,10 +8,12 @@ class RegistrationInitial extends RegistrationState {
   @override
   List<Object> get props => [];
 }
+
 class RegisterLoadInProgress extends RegistrationState {
   @override
   List<Object> get props => [];
 }
+
 class RegisterLoadSuccess extends RegistrationState {
   final String message;
 

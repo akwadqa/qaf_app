@@ -2,19 +2,15 @@ import 'package:qaf/domain/entities/currency.dart';
 
 class CurrencyModel extends Currency {
   const CurrencyModel({
-    required final String currencyId,
-    final String? symbol,
-    final double? exchangeRate,
-  }) : super(
-    currencyId: currencyId,
-    symbol: symbol,
-    exchangeRate: exchangeRate,
-  );
+    required super.currencyId,
+    super.symbol,
+    super.exchangeRate,
+  });
 
   factory CurrencyModel.fromJson(dynamic json) {
     return CurrencyModel(
-        currencyId: json['currency_id'],
-        symbol: json['symbol'],
+      currencyId: json['currency_id'],
+      symbol: json['symbol'],
       exchangeRate: json['exchange_rate'],
     );
   }
@@ -26,5 +22,4 @@ class CurrencyModel extends Currency {
     map['exchange_rate'] = exchangeRate;
     return map;
   }
-
 }

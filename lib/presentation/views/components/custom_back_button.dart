@@ -3,8 +3,8 @@ import 'package:auto_route/auto_route.dart';
 
 class CustomBackButton extends StatelessWidget {
   const CustomBackButton({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class CustomBackButton extends StatelessWidget {
           boxShadow: [
             BoxShadow(blurRadius: 3.0, color: Colors.black.withOpacity(0.16))
           ]),
-      child: IconButton(icon: const BackButton(), onPressed: context.popRoute),
+      child: IconButton(icon: const BackButton(), onPressed: context.maybePop),
     );
   }
 }

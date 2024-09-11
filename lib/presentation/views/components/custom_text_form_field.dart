@@ -3,20 +3,19 @@ import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:qaf/presentation/theme/app_theme.dart';
 
 class CustomTextFormField extends StatelessWidget {
-  const CustomTextFormField({
-    Key? key,
-    required this.label,
-    this.isFilled = false,
-    this.readOnly = false,
-    this.onTap,
-    this.keyboardType,
-    this.validator,
-    this.onSaved,
-    this.controller,
-    this.initialValue,
-    this.suffixIcon,
-    this.maxLines
-  }) : super(key: key);
+  const CustomTextFormField(
+      {super.key,
+      required this.label,
+      this.isFilled = false,
+      this.readOnly = false,
+      this.onTap,
+      this.keyboardType,
+      this.validator,
+      this.onSaved,
+      this.controller,
+      this.initialValue,
+      this.suffixIcon,
+      this.maxLines});
 
   final String label;
   final bool isFilled;
@@ -41,10 +40,7 @@ class CustomTextFormField extends StatelessWidget {
         onTap: onTap,
         readOnly: readOnly,
         decoration: InputDecoration(
-          label: Text(label),
-          filled: isFilled,
-          suffixIcon: suffixIcon
-        ),
+            label: Text(label), filled: isFilled, suffixIcon: suffixIcon),
         keyboardType: keyboardType,
         validator: validator,
         onSaved: onSaved,

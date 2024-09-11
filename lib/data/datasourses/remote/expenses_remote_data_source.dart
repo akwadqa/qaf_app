@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:qaf/data/datasourses/remote/dio_helper.dart';
 import 'package:qaf/data/models/expense_model.dart';
+import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/global/end_points.dart';
 
 abstract class ExpensesRemoteDataSource{
@@ -38,7 +39,7 @@ class ExpensesRemoteDataSourceImpl implements ExpensesRemoteDataSource{
   @override
   Future<Response> uploadImage(String fileName, String fileData, String docName) async {
     Dio dio = _dioHelper.dio;
-    dio.options = dio.options.copyWith(baseUrl: 'https://erp.qaf.qa/api/resource');
+    dio.options = dio.options.copyWith(baseUrl: '${AppConstants.hostUrl}/api/resource');
     return await dio.post(
         EndPoints.uploadImage,
         data: {

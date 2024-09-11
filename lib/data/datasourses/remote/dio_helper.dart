@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:qaf/dependency_injection.dart';
@@ -6,7 +5,7 @@ import 'package:qaf/global/app_constants.dart';
 import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 
 class DioHelper {
-  Dio get dio{
+  Dio get dio {
     var dio = Dio(BaseOptions(
       baseUrl: AppConstants.baseUrl,
       receiveTimeout: AppConstants.dioTimeout,
@@ -17,128 +16,159 @@ class DioHelper {
     dio.interceptors.addAll({
       getIt<AppInterceptors>(),
     });
-    if(kDebugMode){
-      dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+    if (kDebugMode) {
+      dio.interceptors
+          .add(LogInterceptor(requestBody: true, responseBody: true));
     }
     return dio;
   }
 }
 
 class AppInterceptors extends Interceptor {
-
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final String? token = getIt<AppDataCubit>().state.employee?.token;
-    if(token != null){
+    if (token != null) {
       options.headers['Authorization'] = token;
     }
     super.onRequest(options, handler);
   }
 
   @override
-  void onError(DioError err, ErrorInterceptorHandler handler) {
-    if(err.response?.statusCode == 500){
-      log(err.response.toString());
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    if (err.response != null) {
+      debugPrint(err.response!.data.toString());
     }
+    final String? message = err.response?.data['message'];
     switch (err.type) {
-      case DioErrorType.connectTimeout:
-      case DioErrorType.sendTimeout:
-      case DioErrorType.receiveTimeout:
-        throw DeadlineExceededException(err.requestOptions);
-      case DioErrorType.response:
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        throw DeadlineExceededException(err.requestOptions, message);
+      case DioExceptionType.badResponse:
         switch (err.response?.statusCode) {
           case 400:
-            throw BadRequestException(err.requestOptions);
+            throw BadRequestException(err.requestOptions, message);
           case 401:
-            throw UnauthorizedException(err.requestOptions);
+            throw UnauthorizedException(err.requestOptions, message);
           case 403:
-            throw AccessForbiddenException(err.requestOptions);
+            throw AccessForbiddenException(err.requestOptions, message);
           case 404:
-            throw NotFoundException(err.requestOptions);
+            throw NotFoundException(err.requestOptions, message);
           case 409:
-            throw ConflictException(err.requestOptions);
+            throw ConflictException(err.requestOptions, message);
+          case 422:
+            throw UnprocessableEntityException(err.requestOptions, message);
           case 500:
-            throw InternalServerErrorException(err.requestOptions);
+            throw InternalServerErrorException(err.requestOptions, message);
+          default:
+            throw BadResponseException(err.requestOptions, message);
         }
+      case DioExceptionType.cancel:
         break;
-      case DioErrorType.cancel:
-        break;
-      case DioErrorType.other:
-        throw NoInternetConnectionException(err.requestOptions);
+      case DioExceptionType.unknown:
+        throw NoInternetConnectionException(err.requestOptions, message);
+      case DioExceptionType.badCertificate:
+        throw BadCertificateException(err.requestOptions, message);
+      case DioExceptionType.connectionError:
+        throw ConnectionErrorException(err.requestOptions, message);
     }
-
     return handler.next(err);
   }
 }
 
-class BadRequestException extends DioError {
-  BadRequestException(RequestOptions r) : super(requestOptions: r);
+class ApiException extends DioException {
+  ApiException(RequestOptions requestOptions, [this.customMessage])
+      : super(requestOptions: requestOptions, error: customMessage);
+
+  final String? customMessage;
+
+  String get defaultErrorString => 'Request Error';
 
   @override
   String toString() {
-    return 'Bad Request';
+    return customMessage ?? defaultErrorString;
   }
 }
 
-class InternalServerErrorException extends DioError {
-  InternalServerErrorException(RequestOptions r) : super(requestOptions: r);
+class BadRequestException extends ApiException {
+  BadRequestException(super.requestOptions, [super.message]);
 
   @override
-  String toString() {
-    return 'Some Thing Went Wrong, Try Againً';
-  }
+  String get defaultErrorString => 'Bad Request';
 }
 
-class ConflictException extends DioError {
-  ConflictException(RequestOptions r) : super(requestOptions: r);
+class UnprocessableEntityException extends ApiException {
+  UnprocessableEntityException(super.requestOptions, [super.message]);
 
   @override
-  String toString() {
-    return 'Conflict Connection';
-  }
+  String get defaultErrorString => 'Unprocessable Entity';
 }
 
-class UnauthorizedException extends DioError {
-  UnauthorizedException(RequestOptions r) : super(requestOptions: r);
+class InternalServerErrorException extends ApiException {
+  InternalServerErrorException(super.requestOptions, [super.message]);
 
   @override
-  String toString() {
-    return 'Unauthorized';
-  }
+  String get defaultErrorString => 'Internal Server Error';
 }
 
-class NotFoundException extends DioError {
-  NotFoundException(RequestOptions r) : super(requestOptions: r);
+class ConflictException extends ApiException {
+  ConflictException(super.requestOptions, [super.message]);
 
   @override
-  String toString() {
-    return 'Not Found';
-  }
+  String get defaultErrorString => 'Conflict Connection';
 }
 
-class NoInternetConnectionException extends DioError {
-  NoInternetConnectionException(RequestOptions r) : super(requestOptions: r);
+class UnauthorizedException extends ApiException {
+  UnauthorizedException(super.requestOptions, [super.message]);
 
   @override
-  String toString() {
-    return 'No Internet';
-  }
+  String get defaultErrorString => 'Unauthorized';
 }
 
-class DeadlineExceededException extends DioError {
-  DeadlineExceededException(RequestOptions r) : super(requestOptions: r);
+class NotFoundException extends ApiException {
+  NotFoundException(super.requestOptions, [super.message]);
 
   @override
-  String toString() {
-    return 'Deadline Exceeded';
-  }
+  String get defaultErrorString => 'Not Found';
 }
 
-class AccessForbiddenException extends DioError {
-  AccessForbiddenException(RequestOptions r) : super(requestOptions: r);
+class NoInternetConnectionException extends ApiException {
+  NoInternetConnectionException(super.requestOptions, [super.message]);
 
   @override
-  String toString() {
-    return 'Access Forbidden';
-  }
+  String get defaultErrorString => 'No Internet Connection';
+}
+
+class DeadlineExceededException extends ApiException {
+  DeadlineExceededException(super.requestOptions, [super.message]);
+
+  @override
+  String get defaultErrorString => 'Deadline Exceeded';
+}
+
+class AccessForbiddenException extends ApiException {
+  AccessForbiddenException(super.requestOptions, [super.message]);
+
+  @override
+  String get defaultErrorString => 'Access Forbidden';
+}
+
+class BadCertificateException extends ApiException {
+  BadCertificateException(super.requestOptions, [super.message]);
+  @override
+  String get defaultErrorString => 'Bad Certificate';
+}
+
+class ConnectionErrorException extends ApiException {
+  ConnectionErrorException(super.requestOptions, [super.message]);
+  @override
+  String get defaultErrorString => 'Connection Error';
+}
+
+class BadResponseException extends ApiException {
+  BadResponseException(super.requestOptions, [super.message]);
+  @override
+  String get defaultErrorString =>
+      'Something went wrong! Please contact our customer support.';
 }

@@ -1,3 +1,4 @@
+import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qaf/dependency_injection.dart';
@@ -8,8 +9,9 @@ import 'package:qaf/presentation/views/components/components.dart';
 import 'package:qaf/presentation/views/home/expenses/expenses_list.dart';
 import 'package:qaf/presentation/views/home/expenses/no_expenses_widget.dart';
 
+@RoutePage()
 class ExpensesScreen extends StatelessWidget {
-  const ExpensesScreen({Key? key}) : super(key: key);
+  const ExpensesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +28,7 @@ class ExpensesScreen extends StatelessWidget {
               builder: (context, state) {
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Text(
-                      'Event: ${state.event!.eventId}',
+                  child: Text('Event: ${state.event!.eventId}',
                       style: const TextStyle(
                           color: Colors.black,
                           fontSize: 16.0,
@@ -51,11 +52,13 @@ class ExpensesScreen extends StatelessWidget {
                   if (state is ExpensesLoadEmpty) {
                     return const NoExpensesWidget();
                   }
-                  return Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: ExpensesList(
-                        expenses:
-                            (state as ExpensesLoadSuccess).expenses),
+                  return RefreshIndicator.adaptive(
+                    onRefresh: context.read<ExpensesCubit>().getExpenses ,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: ExpensesList(
+                          expenses: (state as ExpensesLoadSuccess).expenses),
+                    ),
                   );
                 },
               ),

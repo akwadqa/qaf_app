@@ -1,17 +1,12 @@
 import 'package:qaf/domain/entities/utilities.dart';
 
-class UtilitiesModel extends Utilities{
+class UtilitiesModel extends Utilities {
   const UtilitiesModel({
-    required final double totalAdvance,
-    required final double totalExpense,
-    required final double availableBalance,
-    required final String baseCurrency,
-  }) : super(
-    totalAdvance: totalAdvance,
-    totalExpense: totalExpense,
-    availableBalance: availableBalance,
-    baseCurrency: baseCurrency,
-  );
+    required super.totalAdvance,
+    required super.totalExpense,
+    required super.availableBalance,
+    required super.baseCurrency,
+  });
 
   factory UtilitiesModel.fromJson(dynamic json) {
     return UtilitiesModel(

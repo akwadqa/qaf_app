@@ -1,4 +1,3 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:qaf/data/datasourses/remote/currencies_remote_data_source.dart';
 import 'package:qaf/data/datasourses/remote/dio_helper.dart';
@@ -26,33 +25,46 @@ import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 import 'package:qaf/presentation/bloc/registration/registration_cubit.dart';
 import 'package:qaf/presentation/bloc/utilities/initial_app/initial_app_cubit.dart';
 import 'package:qaf/presentation/bloc/utilities/utilities_cubit.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'presentation/bloc/login/login_cubit.dart';
 
 final getIt = GetIt.instance;
 
-void setup() {
+Future<void> setup() async {
+  SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
   getIt.registerLazySingleton(() => AppInterceptors());
   getIt.registerLazySingleton(() => DioHelper());
-  getIt.registerLazySingleton(() => const FlutterSecureStorage());
-  getIt.registerLazySingleton<EmployeesRemoteDataSource>(() => EmployeesRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<EmployeesRepository>(() => EmployeesRepositoryImpl(getIt()));
+  getIt.registerLazySingleton(() => sharedPreferences);
+  getIt.registerLazySingleton<EmployeesRemoteDataSource>(
+      () => EmployeesRemoteDataSourceImpl(getIt()));
+  getIt.registerLazySingleton<EmployeesRepository>(
+      () => EmployeesRepositoryImpl(getIt()));
   getIt.registerLazySingleton(() => AppDataCubit(getIt()));
   getIt.registerFactory(() => LoginCubit(getIt(), getIt()));
-  getIt.registerLazySingleton<EventsRemoteDataSource>(() => EventsRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<EventsRepository>(() => EventsRepositoryImpl(getIt()));
+  getIt.registerLazySingleton<EventsRemoteDataSource>(
+      () => EventsRemoteDataSourceImpl(getIt()));
+  getIt.registerLazySingleton<EventsRepository>(
+      () => EventsRepositoryImpl(getIt()));
   getIt.registerLazySingleton(() => EventsCubit(getIt()));
-  getIt.registerLazySingleton<ExpensesRemoteDataSource>(() => ExpensesRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<ExpensesRepository>(() => ExpensesRepositoryImpl(getIt()));
+  getIt.registerLazySingleton<ExpensesRemoteDataSource>(
+      () => ExpensesRemoteDataSourceImpl(getIt()));
+  getIt.registerLazySingleton<ExpensesRepository>(
+      () => ExpensesRepositoryImpl(getIt()));
   getIt.registerLazySingleton(() => ExpensesCubit(getIt(), getIt()));
   getIt.registerLazySingleton(() => CategoriesCubit(getIt()));
-  getIt.registerLazySingleton<UtilitiesRemoteDataSource>(() => UtilitiesRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<UtilitiesRepository>(() => UtilitiesRepositoryImpl(getIt()));
+  getIt.registerLazySingleton<UtilitiesRemoteDataSource>(
+      () => UtilitiesRemoteDataSourceImpl(getIt()));
+  getIt.registerLazySingleton<UtilitiesRepository>(
+      () => UtilitiesRepositoryImpl(getIt()));
   getIt.registerLazySingleton(() => UtilitiesCubit(getIt(), getIt()));
-  getIt.registerLazySingleton<CurrenciesRemoteDataSource>(() => CurrenciesRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<CurrenciesRepository>(() => CurrenciesRepositoryImpl(getIt()));
-  getIt.registerFactory(() => CurrenciesCubit(getIt()));
+  getIt.registerLazySingleton<CurrenciesRemoteDataSource>(
+      () => CurrenciesRemoteDataSourceImpl(getIt()));
+  getIt.registerLazySingleton<CurrenciesRepository>(
+      () => CurrenciesRepositoryImpl(getIt()));
+  getIt.registerFactory(() => CurrenciesCubit(getIt(), getIt()));
   getIt.registerLazySingleton(() => EmployeeExpensesListCubit());
-  getIt.registerFactoryParam<ExpenseCardCubit, String?, void>((id, _) => ExpenseCardCubit(getIt(), getIt(), getIt(), id, getIt(), getIt()));
+  getIt.registerFactoryParam<ExpenseCardCubit, String?, void>((id, _) =>
+      ExpenseCardCubit(getIt(), getIt(), getIt(), id, getIt(), getIt()));
   getIt.registerFactory(() => InitialAppCubit(getIt(), getIt()));
   getIt.registerFactory(() => RegistrationCubit());
 }

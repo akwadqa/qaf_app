@@ -12,14 +12,15 @@ abstract class AppTheme{
     bottomSheetTheme: _bottomSheetThemeData,
     floatingActionButtonTheme: _floatingActionButtonTheme,
     fontFamily: AppConstants.sFProText,
-    listTileTheme: _listTileTheme
+    listTileTheme: _listTileTheme,
+    useMaterial3: false
   );
 
   static AppBarTheme _appBarTheme(BuildContext context) => AppBarTheme(
       elevation: 0.0,
       backgroundColor: Colors.white10,
       foregroundColor: AppColors.primary,
-      titleTextStyle: Theme.of(context).textTheme.headline6!.copyWith(fontWeight: FontWeight.bold, color: AppColors.primary)
+      titleTextStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold, color: AppColors.primary)
   );
 
   static const FloatingActionButtonThemeData _floatingActionButtonTheme = FloatingActionButtonThemeData(
@@ -36,15 +37,15 @@ abstract class AppTheme{
 
   static ElevatedButtonThemeData _elevatedButtonThemeData(BuildContext context) => ElevatedButtonThemeData(
       style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(AppColors.secondary),
-        shape: MaterialStateProperty.all(const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8.0)))),
-        textStyle: MaterialStateProperty.all(Theme.of(context).textTheme.headline6!.copyWith(fontWeight: FontWeight.bold)),
-        minimumSize: MaterialStateProperty.all(const Size(230.0, 50))
+        backgroundColor: WidgetStateProperty.all(AppColors.secondary),
+        shape: WidgetStateProperty.all(const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8.0)))),
+        textStyle: WidgetStateProperty.all(Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold)),
+        minimumSize: WidgetStateProperty.all(const Size(230.0, 50))
       )
   );
 
   static TextButtonThemeData get _textButtonThemeData => TextButtonThemeData(
-      style: ButtonStyle(foregroundColor: MaterialStateProperty.all(Colors.grey))
+      style: ButtonStyle(foregroundColor: WidgetStateProperty.all(Colors.grey))
   );
 
   static InputDecorationTheme _inputDecorationTheme(BuildContext context) => InputDecorationTheme(

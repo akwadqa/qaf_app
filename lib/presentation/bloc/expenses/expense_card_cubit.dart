@@ -21,7 +21,14 @@ import 'package:intl/intl.dart' as intl;
 part 'expense_card_state.dart';
 
 class ExpenseCardCubit extends Cubit<ExpenseCardState> {
-  ExpenseCardCubit(this._appDataCubit, this._expensesRepository, this._employeeExpensesListCubit, this._id, this._expensesCubit, this._utilitiesCubit) : super(ExpenseCardInitial()){
+  ExpenseCardCubit(
+      this._appDataCubit,
+      this._expensesRepository,
+      this._employeeExpensesListCubit,
+      this._id,
+      this._expensesCubit,
+      this._utilitiesCubit)
+      : super(ExpenseCardInitial()) {
     initial();
   }
 
@@ -33,27 +40,36 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
   final UtilitiesCubit _utilitiesCubit;
 
   Future<void> initial() async {
-    if(_id != null){
+    if (_id != null) {
       await _getExpenseDetails();
     }
-    _eventName = _id == null ? _appDataCubit.state.event!.eventId : (state as ExpenseCardLoadSuccess).expense.eventId;
-    _currencyController.text = _id == null ? _appDataCubit.state.event!.currency : (state as ExpenseCardLoadSuccess).expense.currency.currencyId;
-    _currencyExchangeController.text = _id == null ? _appDataCubit.state.event!.currencyExchange.toString() : (state as ExpenseCardLoadSuccess).expense.currencyExchange.toString();
-    _expenseDateController.text = _id == null ? DateTime.now().formattedDate : intl.DateFormat.yMMMMd().format(DateTime.parse((state as ExpenseCardLoadSuccess).expense.expenseDate));
+    _eventName = _id == null
+        ? _appDataCubit.state.event!.eventId
+        : (state as ExpenseCardLoadSuccess).expense.eventId;
+    _currencyController.text = _id == null
+        ? _appDataCubit.state.event!.currency
+        : (state as ExpenseCardLoadSuccess).expense.currency.currencyId;
+    _currencyExchangeController.text = _id == null
+        ? _appDataCubit.state.event!.currencyExchange.toString()
+        : (state as ExpenseCardLoadSuccess).expense.currencyExchange.toString();
+    _expenseDateController.text = _id == null
+        ? DateTime.now().formattedDate
+        : intl.DateFormat.yMMMMd().format(DateTime.parse(
+            (state as ExpenseCardLoadSuccess).expense.expenseDate));
   }
 
   Future<void> _getExpenseDetails() async {
     emit(ExpenseCardLoadInProgress());
     try {
-    final GeneralResponse<Expense> response = await _expensesRepository.getExpenseDetails(_id!);
-    if(response.error != true){
-    emit(ExpenseCardLoadSuccess(response.data));
-    }
-    else{
-    emit(ExpenseCardLoadFailure(response.message));
-    }
+      final GeneralResponse<Expense> response =
+          await _expensesRepository.getExpenseDetails(_id!);
+      if (response.error != true) {
+        emit(ExpenseCardLoadSuccess(response.data));
+      } else {
+        emit(ExpenseCardLoadFailure(response.message));
+      }
     } catch (error) {
-    emit(ExpenseCardLoadFailure(error.toString()));
+      emit(ExpenseCardLoadFailure(error.toString()));
     }
   }
 
@@ -65,14 +81,16 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
   XFile? _image;
   String? _description;
 
-  String? Function(String?)? validator(BuildContext context) => qValidator([IsRequired()]);
+  String? Function(String?)? validator(BuildContext context) =>
+      qValidator([IsRequired()]);
 
-  String? Function(XFile?)? imageValidator(BuildContext context) => (XFile? image){
-    if(image == null){
-      return 'required';
-    }
-    return null;
-  };
+  String? Function(XFile?)? imageValidator(BuildContext context) =>
+      (XFile? image) {
+        if (image == null) {
+          return 'required';
+        }
+        return null;
+      };
 
   void onSavedImage(XFile? value) => _image = value;
 
@@ -80,15 +98,21 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
 
   final TextEditingController _expenseDateController = TextEditingController();
   final TextEditingController _currencyController = TextEditingController();
-  final TextEditingController _currencyExchangeController = TextEditingController();
+  final TextEditingController _currencyExchangeController =
+      TextEditingController();
 
   TextEditingController get expenseDateController => _expenseDateController;
   TextEditingController get currencyController => _currencyController;
-  TextEditingController get currencyExchangeController => _currencyExchangeController;
+  TextEditingController get currencyExchangeController =>
+      _currencyExchangeController;
 
   Future<void> onExpenseDateTapped(BuildContext context) async {
-    DateTime? date = await showDatePicker(context: context, initialDate: DateTime.now(), firstDate: DateTime(DateTime.now().year - 10), lastDate: DateTime(DateTime.now().year + 10));
-    if(date != null){
+    DateTime? date = await showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(DateTime.now().year - 10),
+        lastDate: DateTime(DateTime.now().year + 10));
+    if (date != null) {
       _expenseDateController.text = date.formattedDate;
     }
   }
@@ -96,8 +120,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
   Future<void> onCurrencyTapped(BuildContext context) async {
     Currency? currency = await showModalBottomSheet(
         context: context,
-        builder: (context) =>
-        const CurrenciesCustomScrollView());
+        builder: (context) => const CurrenciesCustomScrollView());
     if (currency != null) {
       _currencyController.text = currency.currencyId;
       _currencyExchangeController.text = currency.exchangeRate!.toString();
@@ -105,7 +128,7 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
   }
 
   Future<void> saveExpense() async {
-    if(_formKey.currentState!.validate()){
+    if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
       emit(ExpenseCardLoadInProgress());
       try {
@@ -116,14 +139,14 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
             currencyExchange: double.parse(_currencyExchangeController.text),
             description: _description!,
             image: base64Encode(await _image!.readAsBytes()),
-            employeeExpenses: _employeeExpensesListCubit.state
-        );
-        final GeneralResponse<Expense> response = await _expensesRepository.postExpense(expense, _appDataCubit.state.event!.country);
-        if(response.error != true){
-          await uploadImage(response.data.copyWith(image: base64Encode(await _image!.readAsBytes())));
+            employeeExpenses: _employeeExpensesListCubit.state);
+        final GeneralResponse<Expense?> response = await _expensesRepository
+            .postExpense(expense, _appDataCubit.state.event!.country);
+        if (response.error != 1) {
+          await uploadImage(response.data!
+              .copyWith(image: base64Encode(await _image!.readAsBytes())));
           _utilitiesCubit.getUtilities();
-        }
-        else{
+        } else {
           emit(ExpenseCardLoadFailure(response.message));
         }
       } catch (error) {
@@ -135,15 +158,11 @@ class ExpenseCardCubit extends Cubit<ExpenseCardState> {
   Future<void> uploadImage(Expense expense) async {
     emit(ExpenseCardLoadInProgress());
     try {
-      final GeneralResponse<String> response = await _expensesRepository.uploadImage(_image!.name, expense.image, expense.name!);
-      if(response.error != true){
-        Expense newExpense = expense.copyWith(image: response.data);
-        emit(ExpenseCardLoadSuccess(newExpense));
-        _expensesCubit.getExpenses();
-      }
-      else{
-        emit(ExpenseCardUploadImageFailure(response.message, expense));
-      }
+      final String data = await _expensesRepository.uploadImage(
+          _image!.name, expense.image, expense.name!);
+      Expense newExpense = expense.copyWith(image: data);
+      emit(ExpenseCardLoadSuccess(newExpense));
+      _expensesCubit.getExpenses();
     } catch (error) {
       emit(ExpenseCardUploadImageFailure(error.toString(), expense));
     }
