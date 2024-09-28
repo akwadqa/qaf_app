@@ -17,8 +17,9 @@ class DioHelper {
       getIt<AppInterceptors>(),
     });
     if (kDebugMode) {
-      dio.interceptors
-          .add(LogInterceptor(requestBody: true, responseBody: true));
+      dio.interceptors.add(LogInterceptor(
+          requestBody: true,
+          responseBody: true));
     }
     return dio;
   }
