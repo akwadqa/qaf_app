@@ -18,9 +18,9 @@ class ExpenseImageFormField extends FormField<XFile?> {
       final String? url})
       : super(builder: (FormFieldState<XFile?> state) {
           return InkWell(
-            onTap: readOnly
+            onTap: readOnly && url != null
                 ? () {
-                    final imageProvider = Image.network(url!).image;
+                    final imageProvider = Image.network(url).image;
                     showImageViewer(context, imageProvider);
                   }
                 : () {
@@ -62,7 +62,7 @@ class ExpenseImageFormField extends FormField<XFile?> {
                       ? AppRoundedCorners(
                           child: Image.file(File(state.value!.path),
                               fit: BoxFit.cover))
-                      : (readOnly
+                      : (readOnly || url != null
                           ? AppRoundedCorners(
                               child: Image.network(url!, fit: BoxFit.cover))
                           : Image.asset(AppConstants.attachment,

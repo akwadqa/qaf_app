@@ -6,11 +6,9 @@ import 'package:qaf/domain/entities/expense.dart';
 import 'package:qaf/global/app_constants.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:qaf/presentation/bloc/expenses/expense_card_cubit.dart';
-import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
 import 'package:qaf/presentation/theme/app_colors.dart';
 import 'package:qaf/presentation/theme/app_theme.dart';
 import 'package:qaf/presentation/views/components/components.dart';
-import 'package:qaf/presentation/views/home/expenses/add_expense/employee_expenses_list.dart';
 import 'package:qaf/presentation/views/home/expenses/employee_expenses_table.dart';
 import 'package:qaf/presentation/views/home/expenses/expense_image_form_field.dart';
 
@@ -59,9 +57,17 @@ class ExpenseCardScreen extends StatelessWidget implements AutoRouteWrapper {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends StatefulWidget {
   const _Body({this.expense});
   final Expense? expense;
+
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  bool _isEditable = false;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -71,7 +77,12 @@ class _Body extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             const CustomBackButton(),
-            Text(expense == null ? 'New Expense' : 'Expense Details',
+            Text(
+                _isEditable
+                    ? 'Edit Expense'
+                    : widget.expense == null
+                        ? 'New Expense'
+                        : 'Expense Details',
                 style: const TextStyle(
                     fontSize: 22.0,
                     fontWeight: FontWeight.bold,
@@ -89,7 +100,7 @@ class _Body extends StatelessWidget {
                   padding: const EdgeInsets.all(15.0),
                   child: Column(
                     children: [
-                      if (expense != null)
+                      if (widget.expense != null)
                         Align(
                             alignment: AlignmentDirectional.centerEnd,
                             child: RichText(
@@ -99,14 +110,14 @@ class _Body extends StatelessWidget {
                                         Theme.of(context).textTheme.titleMedium,
                                     children: [
                                   TextSpan(
-                                      text: expense!.name!,
+                                      text: widget.expense!.name!,
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium!
                                           .copyWith(
                                               fontWeight: FontWeight.bold))
                                 ]))),
-                      if (expense != null) const SizedBox(height: 20.0),
+                      if (widget.expense != null) const SizedBox(height: 20.0),
                       Row(
                         children: [
                           Expanded(
@@ -139,10 +150,11 @@ class _Body extends StatelessWidget {
                                   controller: context
                                       .read<ExpenseCardCubit>()
                                       .expenseDateController,
-                                  suffixIcon: expense == null
-                                      ? const Icon(Icons.edit)
-                                      : null,
-                                  onTap: expense == null
+                                  suffixIcon:
+                                      _isEditable || widget.expense == null
+                                          ? const Icon(Icons.edit)
+                                          : null,
+                                  onTap: _isEditable || widget.expense == null
                                       ? () => context
                                           .read<ExpenseCardCubit>()
                                           .onExpenseDateTapped(context)
@@ -160,8 +172,8 @@ class _Body extends StatelessWidget {
                                 .imageValidator(context),
                             onSaved:
                                 context.read<ExpenseCardCubit>().onSavedImage,
-                            readOnly: expense != null,
-                            url: expense?.image,
+                            readOnly: !_isEditable && widget.expense != null,
+                            url: widget.expense?.image,
                           ))
                         ],
                       ),
@@ -173,12 +185,12 @@ class _Body extends StatelessWidget {
                             context.read<ExpenseCardCubit>().validator(context),
                         label: 'Currency',
                         readOnly: true,
-                        onTap: expense == null
+                        onTap: _isEditable || widget.expense == null
                             ? () => context
                                 .read<ExpenseCardCubit>()
                                 .onCurrencyTapped(context)
                             : null,
-                        suffixIcon: expense == null
+                        suffixIcon: widget.expense == null
                             ? const Icon(Icons.keyboard_arrow_down_sharp)
                             : null,
                       ),
@@ -188,19 +200,55 @@ class _Body extends StatelessWidget {
                             .read<ExpenseCardCubit>()
                             .currencyExchangeController,
                         label: 'Currency Exchange',
-                        readOnly: expense != null,
-                        keyboardType: TextInputType.number,
+                        readOnly: _isEditable ? false : widget.expense != null,
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
                         validator:
                             context.read<ExpenseCardCubit>().validator(context),
                       ),
                     ],
                   ),
                 ),
-                expense == null
-                    ? BlocProvider(
-                        create: (_) => getIt<EmployeeExpensesListCubit>(),
-                        child: const EmployeeExpensesList())
-                    : EmployeeExpensesTable(expense: expense!),
+                widget.expense == null || _isEditable
+                    ? Container(
+                        color: Colors.white,
+                        padding: const EdgeInsets.all(15.0),
+                        child: Column(
+                          children: [
+                            CustomTextFormField(
+                              label: 'Category',
+                              controller: context
+                                  .read<ExpenseCardCubit>()
+                                  .categoryController,
+                              readOnly: true,
+                              validator: context
+                                  .read<ExpenseCardCubit>()
+                                  .validator(context),
+                              onTap: () => context
+                                  .read<ExpenseCardCubit>()
+                                  .onCategoryTapped(context),
+                              suffixIcon:
+                                  const Icon(Icons.keyboard_arrow_down_sharp),
+                            ),
+                            CustomTextFormField(
+                              label: 'Expense Amount',
+                              controller: context
+                                  .read<ExpenseCardCubit>()
+                                  .amountController,
+                              validator: context
+                                  .read<ExpenseCardCubit>()
+                                  .validator(context),
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                      decimal: true),
+                              onSaved: (value) => context
+                                  .read<ExpenseCardCubit>()
+                                  .onAmountSaved(value),
+                            ),
+                          ],
+                        ),
+                      )
+                    : EmployeeExpensesTable(expense: widget.expense!),
                 const SizedBox(height: 20.0),
                 Container(
                   color: Colors.white,
@@ -212,39 +260,40 @@ class _Body extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if (expense == null)
+                            if (widget.expense == null)
                               const Text('Add Comments',
                                   style: TextStyle(
                                       fontSize: 12.0,
                                       fontWeight: FontWeight.w600,
                                       color: Colors.grey)),
-                            if (expense == null) const SizedBox(height: 10.0),
+                            if (widget.expense == null)
+                              const SizedBox(height: 10.0),
                             const Text('Description'),
                           ],
                         ),
                       ),
                       const SizedBox(height: 5.0),
                       TextFormField(
-                        readOnly: expense != null,
+                        readOnly: _isEditable ? false : widget.expense != null,
                         decoration: const InputDecoration(
                             enabledBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                     color: Colors.grey,
                                     width: AppTheme.inputBorderWidth),
                                 borderRadius: AppTheme.inputBorderRadius)),
-                        initialValue: expense?.description,
+                        initialValue: widget.expense?.description,
                         validator:
                             context.read<ExpenseCardCubit>().validator(context),
                         onSaved:
                             context.read<ExpenseCardCubit>().onSavedDescription,
                       ),
-                      if (expense == null) const SizedBox(height: 20.0),
-                      if (expense == null)
+                      const SizedBox(height: 20.0),
+                      if (widget.expense == null || _isEditable)
                         BlocConsumer<ExpenseCardCubit, ExpenseCardState>(
                             listener:
                                 (BuildContext context, ExpenseCardState state) {
                           if (state is ExpenseCardLoadSuccess) {
-                            context.maybePop();
+                            context.router.popUntilRoot();
                           }
                         }, builder:
                                 (BuildContext context, ExpenseCardState state) {
@@ -253,9 +302,13 @@ class _Body extends StatelessWidget {
                           } else if (state is ExpenseCardLoadFailure) {
                             return ErrorViewer(
                                 errorText: state.error,
-                                onRetryClicked: context
-                                    .read<ExpenseCardCubit>()
-                                    .saveExpense);
+                                onRetryClicked: () => _isEditable
+                                    ? context
+                                        .read<ExpenseCardCubit>()
+                                        .updateExpense(widget.expense!.name!)
+                                    : context
+                                        .read<ExpenseCardCubit>()
+                                        .saveExpense());
                           } else if (state is ExpenseCardUploadImageFailure) {
                             return ErrorViewer(
                                 errorText: state.error,
@@ -264,11 +317,28 @@ class _Body extends StatelessWidget {
                                     .uploadImage(state.expense));
                           }
                           return ElevatedButton(
-                              onPressed:
-                                  context.read<ExpenseCardCubit>().saveExpense,
-                              child: const Text('Save Expense'));
-                        }),
-                      if (expense == null) const SizedBox(height: 20.0),
+                              onPressed: () => _isEditable
+                                  ? context
+                                      .read<ExpenseCardCubit>()
+                                      .updateExpense(widget.expense!.name!)
+                                  : context
+                                      .read<ExpenseCardCubit>()
+                                      .saveExpense(),
+                              child: Text(_isEditable
+                                  ? 'Update Expense'
+                                  : 'Save Expense'));
+                        })
+                      else
+                        ElevatedButton(
+                            onPressed: () {
+                              setState(() {
+                                _isEditable = true;
+                              });
+                            },
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.grey),
+                            child: const Text('Update Expense')),
+                      const SizedBox(height: 20.0),
                     ],
                   ),
                 )

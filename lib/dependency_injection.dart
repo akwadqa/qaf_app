@@ -19,7 +19,6 @@ import 'package:qaf/presentation/bloc/app_data/app_data_cubit.dart';
 import 'package:qaf/presentation/bloc/cuurencies/currencies_cubit.dart';
 import 'package:qaf/presentation/bloc/events/events_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/expense_card_cubit.dart';
-import 'package:qaf/presentation/bloc/expenses/add_expense/employee_expenses_list_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/categories/categories_cubit.dart';
 import 'package:qaf/presentation/bloc/expenses/expenses_cubit.dart';
 import 'package:qaf/presentation/bloc/registration/registration_cubit.dart';
@@ -62,9 +61,8 @@ Future<void> setup() async {
   getIt.registerLazySingleton<CurrenciesRepository>(
       () => CurrenciesRepositoryImpl(getIt()));
   getIt.registerFactory(() => CurrenciesCubit(getIt(), getIt()));
-  getIt.registerLazySingleton(() => EmployeeExpensesListCubit());
   getIt.registerFactoryParam<ExpenseCardCubit, String?, void>((id, _) =>
-      ExpenseCardCubit(getIt(), getIt(), getIt(), id, getIt(), getIt()));
+      ExpenseCardCubit(getIt(), getIt(), id, getIt(), getIt()));
   getIt.registerFactory(() => InitialAppCubit(getIt(), getIt()));
   getIt.registerFactory(() => RegistrationCubit());
 }
